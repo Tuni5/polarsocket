@@ -8,9 +8,9 @@ Polar for PolarFire, socket for the SSD, and yes, there will be a sock on the si
 
 > **Status: rev A, work in progress.** The schematic is complete and passes ERC without errors. Placement is planned, routing is next. No board has been built or tested yet.
 
-[![Planned placement of the larger parts on the 143 x 92 mm board](tools/placement_map/placement_rev_A.png)](https://claude.ai/artifact/NsNVyMsrxL28x8pU5dfid5)
+[![Planned placement of the larger parts on the 143 x 92 mm board](tools/placement_map/placement_rev_A.png)](https://tonyfrank.com/lab/place-the-board/)
 
-**[Open the interactive placement map](https://claude.ai/artifact/NsNVyMsrxL28x8pU5dfid5)** and move the parts yourself. It counts trace length, crossings and power paths live.
+**[Open the interactive placement map](https://tonyfrank.com/lab/place-the-board/)** and move the parts yourself. It counts trace length, crossings and power paths live.
 
 ## What it does
 
