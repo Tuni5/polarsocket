@@ -30,18 +30,18 @@
 (rule "80R inner"
 	(layer inner)
 	(condition "A.hasNetclass('LPDDR4_PAIR_80R')")
-	(constraint track_width (min 0.1mm) (opt 0.164mm))
+	(constraint track_width (min 0.1mm) (opt 0.1mm) (max 0.1mm))
 	(constraint diff_pair_gap (min 0.1mm) (opt 0.203mm)))
 
 (rule "40R outer"
 	(layer outer)
 	(condition "A.hasNetclass('LPDDR4_40R')")
-	(constraint track_width (min 0.1mm) (opt 0.288mm)))
+	(constraint track_width (min 0.1mm) (opt 0.1mm) (max 0.1mm)))
 
 (rule "40R inner"
 	(layer inner)
 	(condition "A.hasNetclass('LPDDR4_40R')")
-	(constraint track_width (min 0.1mm) (opt 0.185mm)))
+	(constraint track_width (min 0.1mm) (opt 0.1mm) (max 0.1mm)))
 
 # JLCPCB capabilities page, read 2026-12-24
 (rule "JLC PTH pad hole to copper, inner layers 0.3 mm"
@@ -66,5 +66,5 @@
 # Last matching rule wins, so this one stays below the class rules. Impedance does not matter over 0.5 mm.
 (rule "fan-out under U14 and U15"
 	(layer outer)
-	(condition "(A.intersectsCourtyard('U14') || A.intersectsCourtyard('U15')) && (A.hasNetclass('POWER') || A.hasNetclass('LPDDR4_40R'))")
+	(condition "(A.intersectsCourtyard('U14') || A.intersectsCourtyard('U15')) && A.hasNetclass('POWER')")
 	(constraint track_width (min 0.1mm) (opt 0.15mm)))

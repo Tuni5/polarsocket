@@ -18,7 +18,7 @@ Why 0.4 mm:
 - The surcharge against 0.45 mm is about 35 USD for five boards: the smaller via and the 4-wire Kelvin test that comes with it (JLCPCB quote, 10 layers, 92 x 143 mm, 2026-12-24).
 - A 0.3 / 0.15 mm via would not add a second trace between two vias: JLCPCB wants 0.2 mm from the via hole to copper, and two 0.1 mm traces need 0.55 mm where 0.5 mm is available.
 
-Tracks of the power nets and the LPDDR4 single-ended nets start with 0.15 mm on the outer layers inside the FPGA and LPDDR4 outlines (rule in `polarsocket.kicad_dru`).
+Tracks of the power nets start with 0.15 mm on the outer layers inside the FPGA and LPDDR4 outlines. All LPDDR4 tracks are 0.1 mm wide (rules in `polarsocket.kicad_dru`).
 
 ## Limits
 
@@ -66,8 +66,8 @@ a7-ddr3-dut has six layers with 0.0994 mm between L1 and L2. The distance here i
 | Target | L1, L10 | L3, L8 | Used for |
 |---|---|---|---|
 | 50 Ω | 0.186 mm | 0.121 mm | general |
-| 40 Ω | 0.288 mm | 0.185 mm | LPDDR4 data, address |
-| 80 Ω pair | | 0.164 / 0.203 mm | LPDDR4 strobes, clock |
+| 40 Ω | 0.288 mm | 0.185 mm | not used: the LPDDR4 data and address tracks are 0.1 mm wide |
+| 80 Ω pair | | 0.164 / 0.203 mm | not used: the LPDDR4 strobes and clock are 0.1 mm wide |
 | 85 Ω pair | 0.183 / 0.15 mm | | PCIe |
 | 90 Ω pair | 0.161 / 0.15 mm | | USB |
 | 100 Ω pair | 0.121 / 0.15 mm | 0.103 / 0.203 mm | SGMII, Ethernet, reference clocks |
