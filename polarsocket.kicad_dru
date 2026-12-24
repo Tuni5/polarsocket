@@ -1,0 +1,63 @@
+(version 1)
+# PolarSoCket, JLCPCB stackup JLC10161H-2116 (10 layers, 1.57 mm)
+# Widths: JLCPCB impedance calculator, 2026-12-24. "opt" is what the router uses, the minimum allows necking under the BGAs.
+# Layer use: L1 signal, L2 GND, L3 signal, L4 GND, L5 power, L6 power, L7 GND, L8 signal, L9 GND, L10 signal
+
+(rule "85R outer"
+	(layer outer)
+	(condition "A.hasNetclass('PCIE_85R')")
+	(constraint track_width (min 0.1mm) (opt 0.183mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.15mm)))
+
+(rule "90R outer"
+	(layer outer)
+	(condition "A.hasNetclass('USB_90R')")
+	(constraint track_width (min 0.1mm) (opt 0.161mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.15mm)))
+
+(rule "100R outer"
+	(layer outer)
+	(condition "A.hasNetclass('DIFF_100R')")
+	(constraint track_width (min 0.1mm) (opt 0.121mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.15mm)))
+
+(rule "100R inner"
+	(layer inner)
+	(condition "A.hasNetclass('DIFF_100R')")
+	(constraint track_width (min 0.1mm) (opt 0.103mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.203mm)))
+
+(rule "80R inner"
+	(layer inner)
+	(condition "A.hasNetclass('LPDDR4_PAIR_80R')")
+	(constraint track_width (min 0.1mm) (opt 0.164mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.203mm)))
+
+(rule "40R outer"
+	(layer outer)
+	(condition "A.hasNetclass('LPDDR4_40R')")
+	(constraint track_width (min 0.1mm) (opt 0.288mm)))
+
+(rule "40R inner"
+	(layer inner)
+	(condition "A.hasNetclass('LPDDR4_40R')")
+	(constraint track_width (min 0.1mm) (opt 0.185mm)))
+
+# JLCPCB capabilities page, read 2026-12-24
+(rule "JLC PTH pad hole to copper, inner layers 0.3 mm"
+	(layer inner)
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Pad'")
+	(constraint hole_clearance (min 0.3mm)))
+
+(rule "JLC PTH pad hole to track, outer layers 0.28 mm"
+	(layer outer)
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+	(constraint hole_clearance (min 0.28mm)))
+
+(rule "JLC pad hole to pad hole 0.45 mm"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad'")
+	(constraint hole_to_hole (min 0.45mm)))
+
+(rule "Wuerth 9774025243 solder ring touches its own hole (manufacturer land pattern)"
+	(condition "A.memberOfFootprint('MH1') && B.memberOfFootprint('MH1')")
+	(constraint hole_clearance (min 0mm)))

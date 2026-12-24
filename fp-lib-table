@@ -1,4 +1,5 @@
 (fp_lib_table
   (version 7)
+  (lib (name "polarsocket")(type "KiCad")(uri "${KIPRJMOD}/lib/polarsocket.pretty")(options "")(descr "PolarSoCket footprints drawn from manufacturer drawings"))
   (lib (name "antmicro")(type "KiCad")(uri "${KIPRJMOD}/lib/antmicro.pretty")(options "")(descr "Antmicro footprints, Apache-2.0, as used on a7-ddr3-dut"))
 )

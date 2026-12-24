@@ -8,7 +8,7 @@
 		(title "USB 2.0 High Speed (dual-role)")
 		(date "2026-12-24")
 		(rev "A")
-		(company "Polarsocket")
+		(company "PolarSoCket")
 		(comment 1 "RISC-V Linux SBC and PCIe host for SSD testing, PolarFire SoC MPFS025T")
 	)
 	(lib_symbols
@@ -2775,7 +2775,7 @@
 		)
 		(uuid "377a41e5-6487-58d0-a6ec-4c40783c18d8")
 	)
-	(text "Sources and deviations\n- Circuit as BVF sheet 10. DS = USB3340 datasheet DS00001678A.\n- Role: the PTN5150A detects on CC1/CC2 what is attached. Device attached -> ID low -> host;\n  computer attached -> ID high -> device. PORT open = dual-role, ADR open = operation without I2C (PTN5150A p. 4).\n  Deviation: the dividers R56-R62 of the BVF are dropped because open pins have the same effect per datasheet.\n- 5 V output: the PHY turns on the TPS2051B with CPEN, software enables this over ULPI.\n  When off it blocks in both directions (TPS2051B p. 21): a computer never powers the board.\n- USB_OC# reports overload on MSSIO10 (sheet 9).\n- The PTN5150A advertises 500 mA to attached devices (Default USB, p. 5), matching the load switch.\n- VDDIO = 3.3 V to match bank 2: 1.6-3.6 V is allowed (DS table 3.2, p. 13); same on the BVF.\n- VBAT = 5 V from the board (3.0-5.5 V) as on the BVF. Never connect VBAT and VDD33 (DS p. 9).\n- REFSEL hard-wired (0 and 1 high, 2 low) instead of 0 Ω links (BVF R65-R70): only one crystal is planned.\n- Shield to GND as on J3. ESD diodes on CC1/CC2 too, as on the BVF.\n- Route USBHS_DP/DM as a 90 Ω pair, diodes right at the receptacle.\n- R83/R84 (5.1k) no longer exist: the terminations are inside the PTN5150A."
+	(text "Sources and deviations\n- Circuit as BVF sheet 10. DS = USB3340 datasheet DS00001678A.\n- Role: the PTN5150A detects on CC1/CC2 what is attached. Device attached -> ID low -> host;\n  computer attached -> ID high -> device. PORT open = dual-role, ADR open = operation without I2C (PTN5150A p. 4).\n  Deviation: the dividers R56-R62 of the BVF are dropped because open pins have the same effect per datasheet.\n- 5 V output: the PHY turns on the TPS2051B with CPEN, software enables this over ULPI.\n  When off it blocks in both directions (TPS2051B p. 21): a computer never powers the board.\n- USB_OC# reports overload on MSSIO10 (sheet 9).\n- The PTN5150A advertises 500 mA to attached devices (Default USB, p. 5), matching the load switch.\n- VDDIO = 3.3 V to match bank 2: 1.6-3.6 V is allowed (DS table 3.2, p. 13); same on the BVF.\n- VBAT = 5 V from the board (3.0-5.5 V) as on the BVF. Never connect VBAT and VDD33 (DS p. 9).\n- REFSEL hard-wired (0 and 1 high, 2 low) instead of 0 Ω links (BVF R65-R70): only one crystal is planned.\n- Shield to GND as on J3. ESD diodes on CC1/CC2 too, as on the BVF.\n- Route USBHS_DP/DN as a 90 Ω pair, diodes right at the receptacle.\n- R83/R84 (5.1k) no longer exist: the terminations are inside the PTN5150A."
 		(exclude_from_sim no)
 		(at 15.24 147.32 0)
 		(effects
@@ -4498,6 +4498,16 @@
 		)
 		(uuid "1f185bfa-2d0f-5d98-bb58-5ad0b50c6c13")
 	)
+	(label "USBHS_DN"
+		(at 165.1 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30a9e1d0-8df1-597a-a71f-2001a23318cf")
+	)
 	(label "USBHS_CPEN"
 		(at 261.62 220.98 180)
 		(effects
@@ -4568,16 +4578,6 @@
 		)
 		(uuid "759621a1-3824-5e65-88e7-950d1d7262b6")
 	)
-	(label "USBHS_DM"
-		(at 246.38 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "86377951-e1bc-5534-a209-87ecc25b9ed4")
-	)
 	(label "USBHS_XO"
 		(at 233.68 116.84 180)
 		(effects
@@ -4587,26 +4587,6 @@
 			(justify right bottom)
 		)
 		(uuid "866ac27a-2e42-5d23-87e4-8042c23c4624")
-	)
-	(label "USBHS_DM"
-		(at 165.1 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8b1d5cc9-7417-58a9-a58e-2997ca2e8449")
-	)
-	(label "USBHS_DM"
-		(at 382.27 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a03b0dd5-f7cf-5015-8820-0a5fd5ff6713")
 	)
 	(label "USBHS_ID"
 		(at 223.52 177.8 0)
@@ -4658,6 +4638,16 @@
 		)
 		(uuid "ba7c7dfd-4cad-52df-83d0-9b6414feeb12")
 	)
+	(label "USBHS_DN"
+		(at 382.27 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc85b9bb-8ac1-5eca-8ad0-bfa5ab40203b")
+	)
 	(label "USBHS_VBUS"
 		(at 287.02 165.1 0)
 		(effects
@@ -4707,6 +4697,16 @@
 			(justify left bottom)
 		)
 		(uuid "de36951f-b0b1-5db4-b7f7-446f5d31a275")
+	)
+	(label "USBHS_DN"
+		(at 246.38 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f5601de8-b3ea-5466-861e-e1085571646f")
 	)
 	(hierarchical_label "USB_DATA7"
 		(shape bidirectional)
@@ -7014,7 +7014,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "polarsocket:X2QFN-12_NXP_SOT1355-1"
 			(at 254 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -9739,7 +9739,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 			(at 223.52 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -9771,7 +9771,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (USB-C, 16 contacts, USB 2.0)"
+		(property "MPN" "TYPE-C-31-M-12"
 			(at 223.52 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -9782,7 +9782,7 @@
 				)
 			)
 		)
-		(property "Source" "Pins as BVF sheet 10 J5; same receptacle as J3"
+		(property "Source" "Korean Hroparts TYPE-C-31-M-12, LCSC C165948; same part as J3"
 			(at 223.52 25.4 0)
 			(hide yes)
 			(show_name no)

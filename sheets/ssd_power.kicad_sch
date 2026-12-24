@@ -8,7 +8,7 @@
 		(title "SSD rail with DAC and current sensing")
 		(date "2026-12-24")
 		(rev "A")
-		(company "Polarsocket")
+		(company "PolarSoCket")
 		(comment 1 "RISC-V Linux SBC and PCIe host for SSD testing, PolarFire SoC MPFS025T")
 	)
 	(lib_symbols

@@ -8,7 +8,7 @@
 		(title "12 V input, 5 V, 3V3, 2V5, VDDA")
 		(date "2026-12-24")
 		(rev "A")
-		(company "Polarsocket")
+		(company "PolarSoCket")
 		(comment 1 "RISC-V Linux SBC and PCIe host for SSD testing, PolarFire SoC MPFS025T")
 	)
 	(lib_symbols
@@ -10719,7 +10719,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-6"
 			(at 289.56 111.76 0)
 			(hide yes)
 			(show_name no)

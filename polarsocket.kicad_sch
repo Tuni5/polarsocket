@@ -5,14 +5,14 @@
 	(uuid "d215721b-82a6-5b27-bdb2-c65525a6cf6a")
 	(paper "A3")
 	(title_block
-		(title "Polarsocket")
+		(title "PolarSoCket")
 		(date "2026-12-24")
 		(rev "A")
-		(company "Polarsocket")
+		(company "PolarSoCket")
 		(comment 1 "RISC-V Linux SBC and PCIe host for SSD testing, PolarFire SoC MPFS025T")
 	)
 	(lib_symbols)
-	(text "0.192"
+	(text "0.185"
 		(exclude_from_sim no)
 		(at 254 231.394 0)
 		(effects
@@ -23,7 +23,7 @@
 		)
 		(uuid "0315b618-c8f3-5e90-8dec-f428abb02715")
 	)
-	(text "L3, L6"
+	(text "L3, L8"
 		(exclude_from_sim no)
 		(at 254 227.076 0)
 		(effects
@@ -34,7 +34,7 @@
 		)
 		(uuid "160cb5f4-5740-5420-ad90-c8f4419d1a3f")
 	)
-	(text "0.136 / 0.15"
+	(text "0.161 / 0.15"
 		(exclude_from_sim no)
 		(at 233.68 235.712 0)
 		(effects
@@ -45,7 +45,7 @@
 		)
 		(uuid "21ee909d-6fe4-5e47-9037-22ca89b01499")
 	)
-	(text "0.231"
+	(text "0.288"
 		(exclude_from_sim no)
 		(at 233.68 231.394 0)
 		(effects
@@ -78,7 +78,7 @@
 		)
 		(uuid "3d88eb4b-a148-5f6b-8f2d-59f5aba08d69")
 	)
-	(text "0.151"
+	(text "0.186"
 		(exclude_from_sim no)
 		(at 233.68 229.235 0)
 		(effects
@@ -100,7 +100,7 @@
 		)
 		(uuid "533f5200-7998-5ee4-b595-4e8006c2b211")
 	)
-	(text "0.104 / 0.15"
+	(text "0.121 / 0.15"
 		(exclude_from_sim no)
 		(at 233.68 233.553 0)
 		(effects
@@ -111,7 +111,7 @@
 		)
 		(uuid "6113d1b3-d1ec-5dcf-b50f-f68a416b1b35")
 	)
-	(text "0.153 / 0.15"
+	(text "0.164 / 0.20"
 		(exclude_from_sim no)
 		(at 254 240.03 0)
 		(effects
@@ -166,7 +166,7 @@
 		)
 		(uuid "7edb831f-5e52-57ae-b4b4-06f3f3bc1d78")
 	)
-	(text "Stackup JLC08161H-3313: 8 layers, 1.57 mm,\nouter copper 35 µm, inner 15 µm, through vias only\nL1 signal (0.099) L2 GND (0.100) L3 signal (0.357)\nL4 power (0.300) L5 power (0.357)\nL6 signal (0.100) L7 GND (0.099) L8 signal; spacing in mm\nWidth / gap per JLC calculator, 2026-12-24, in mm"
+	(text "Stackup JLC10161H-2116: 10 layers, 1.57 mm,\nouter copper 35 µm, inner 15 µm, through vias only\nL1 signal (0.119) L2 GND (0.200) L3 signal (0.112) L4 GND (0.200)\nL5 power (0.112) L6 power (0.200) L7 GND (0.112)\nL8 signal (0.200) L9 GND (0.119) L10 signal; spacing in mm\nWidth / gap per JLC calculator, 2026-12-24, in mm"
 		(exclude_from_sim no)
 		(at 213.36 213.36 0)
 		(effects
@@ -177,7 +177,7 @@
 		)
 		(uuid "8f0beead-644f-55f1-aab5-fefd99757441")
 	)
-	(text "Polarsocket rev A"
+	(text "PolarSoCket rev A"
 		(exclude_from_sim no)
 		(at 25.4 20.32 0)
 		(effects
@@ -222,7 +222,7 @@
 		)
 		(uuid "b10c4cce-9ee9-599c-be37-f8d8a6ea75b3")
 	)
-	(text "L1, L8"
+	(text "L1, L10"
 		(exclude_from_sim no)
 		(at 233.68 227.076 0)
 		(effects
@@ -244,7 +244,7 @@
 		)
 		(uuid "d4068878-3ebd-553c-8e8f-571c6505caee")
 	)
-	(text "0.154 / 0.15"
+	(text "0.183 / 0.15"
 		(exclude_from_sim no)
 		(at 233.68 237.871 0)
 		(effects

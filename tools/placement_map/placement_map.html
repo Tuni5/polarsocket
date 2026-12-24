@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Polarsocket placement map</title>
-<meta name="description" content="Interactive placement map of the Polarsocket board. Move the parts yourself and see how trace lengths, crossings and power paths change.">
+<title>PolarSoCket placement map</title>
+<meta name="description" content="Interactive placement map of the PolarSoCket board. Move the parts yourself and see how trace lengths, crossings and power paths change.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#191b1a;--panel:#222523;--line:#3a3f3c;--ink:#efece4;--dim:#a9ada6;--acc:#ffb454}
@@ -44,7 +44,7 @@ textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;padding:8p
 #sc{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:8px}#sc th{font-weight:500;color:var(--dim);text-align:right;padding:4px 0}#sc td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}#sc td:first-child{text-align:left}#sc .g{color:#7fd36b}#sc .b{color:#ff9c8a}
 header a{margin-left:auto;color:var(--ink);font-size:14px;min-height:40px;display:flex;align-items:center}
 </style></head><body>
-<header><h1>Polarsocket rev A placement map</h1>
+<header><h1>PolarSoCket rev A placement map</h1>
 <span role="group" aria-label="View"><button id="mS" aria-pressed="true">Signals</button><button id="mP" aria-pressed="false">Power</button></span>
 <input id="s" type="search" placeholder="Net, ball or part" aria-label="Search for a net, ball or part">
 <button id="li" aria-pressed="true">Lines</button><button id="ma" aria-pressed="true" title="Show dimensions of board, holes and connectors">Dimensions</button><button id="mu" aria-pressed="false" title="Tap to collect parts, drag on empty space to frame them">Multi-select</button><button id="un" title="Ctrl+Z">Undo</button><button id="re" title="Ctrl+Y">Redo</button><a href="https://github.com/Tuni5/polarsocket">GitHub</a></header>

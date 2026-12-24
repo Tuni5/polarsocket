@@ -1,12 +1,12 @@
-<p align="center"><img src="docs/logo.svg" width="150" alt="Polarsocket logo: a Christmas stocking with a snowflake"></p>
+<p align="center"><img src="docs/logo.svg" width="150" alt="PolarSoCket logo: a Christmas stocking with a snowflake"></p>
 
-# Polarsocket ❄️🧦
+# PolarSoCket ❄️🧦
 
 **A RISC-V Linux single-board computer built on the PolarFire SoC, with an M.2 socket for the SSD under test.**
 
-Polar for PolarFire, socket for the SSD, and yes, there will be a sock on the silkscreen.
+Polar for PolarFire, SoC in the middle, socket for the SSD, and yes, there will be a sock on the silkscreen.
 
-> **Status: rev A, work in progress.** The schematic is complete and passes ERC without errors. Placement is planned, routing is next. No board has been built or tested yet.
+> **Status: rev A, work in progress.** The schematic is complete and passes ERC without errors. The board file has the outline, the 10-layer stackup, the design rules and the larger parts in place; routing is next. No board has been built or tested yet.
 
 [![Planned placement of the larger parts on the 143 x 92 mm board](tools/placement_map/placement_rev_A.png)](https://tonyfrank.com/lab/place-the-board/)
 
@@ -14,7 +14,7 @@ Polar for PolarFire, socket for the SSD, and yes, there will be a sock on the si
 
 ## What it does
 
-Polarsocket is a standalone PCIe host. It powers an NVMe SSD from an adjustable rail, measures its current, and is meant to look at the eye of the PCIe lanes with the receive eye monitor built into the FPGA transceivers. No PC required.
+PolarSoCket is a standalone PCIe host. It powers an NVMe SSD from an adjustable rail, measures its current, and is meant to look at the eye of the PCIe lanes with the receive eye monitor built into the FPGA transceivers. No PC required.
 
 Everything around that is a regular Linux-capable SBC.
 
@@ -32,7 +32,7 @@ Everything around that is a regular Linux-capable SBC.
 | Expansion | 40-pin header with Raspberry Pi pinout, 22 GPIOs at 3.3 V |
 | Debug | FlashPro JTAG header, reset button, status LED, test points on the supply rails |
 | Power | 12 V barrel jack; TI regulators TPS54561, TPS62823 and TPS56C215 with an LM3880 sequencer |
-| Board | 143 x 92 mm, 8 layers (JLC08161H-3313), four M3 holes |
+| Board | 143 x 92 mm, 10 layers (JLC10161H-2116), through vias only, four M3 holes |
 
 The SSD rail is limited in hardware: the DAC can only lower the voltage, so with working parts no software setting can push it above 3.465 V. The low end is deliberately far below the 3.135 V that M.2 SSDs are specified for, so the voltage at which a drive really gives up can be found.
 
@@ -44,9 +44,12 @@ The SSD rail is limited in hardware: the DAC can only lower the voltage, so with
 |---|---|
 | `polarsocket.kicad_pro` | KiCad 10 project, open this one |
 | `polarsocket.kicad_sch` | Top-level schematic, opens all sub-sheets |
+| `polarsocket.kicad_pcb` | Board: larger parts placed, the rest sorted by sheet next to the outline, nothing routed |
+| `polarsocket.kicad_dru` | Trace widths per layer and JLCPCB limits for DRC |
 | `sheets/` | The 11 sub-sheets |
 | `lib/` | Project symbols and footprints |
 | [`docs/polarsocket_rev_A_schematic.pdf`](docs/polarsocket_rev_A_schematic.pdf) | Schematic as PDF |
+| [`docs/fabrication.md`](docs/fabrication.md) | Vias, limits, stackup and trace widths, with sources |
 | [`tools/`](tools/) | Helpers built for this project, including the interactive placement map |
 
 The map can also export the part positions as a KiCad script.
@@ -60,9 +63,9 @@ The map can also export the part positions as a KiCad script.
 
 ## Open points
 
-- [ ] PCB layout and routing
-- [ ] Add the missing footprints: M.2 connector, SSD standoff, USB-C receptacles, RJ45, reset button, 1.0 V LDO, USB-C controller and three clock parts
-- [ ] Update the placement map: it still shows the previous regulators
+- [ ] PCB routing
+- [ ] Place the power supply and the decoupling capacitors
+- [ ] Update the placement map: it still shows the previous regulators, and the SSD standoff 1.75 mm too far out
 - [ ] Pick the parts still marked `TBD` in the `MPN` field
 - [ ] Confirm that x2 SSDs train on the reversed slot
 - [ ] Measure the regulator loop response on the first prototype

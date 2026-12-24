@@ -8,7 +8,7 @@
 		(title "M.2 Key M, 100 MHz clock, USB-UART")
 		(date "2026-12-24")
 		(rev "A")
-		(company "Polarsocket")
+		(company "PolarSoCket")
 		(comment 1 "RISC-V Linux SBC and PCIe host for SSD testing, PolarFire SoC MPFS025T")
 	)
 	(lib_symbols
@@ -4546,18 +4546,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "UART over USB-C"
-		(exclude_from_sim no)
-		(at 177.8 81.28 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "6a136c55-626d-5603-93e7-5f61c1a46f30")
-	)
 	(text "100 MHz reference clock"
 		(exclude_from_sim no)
 		(at 177.8 15.24 0)
@@ -4568,7 +4556,30 @@
 			)
 			(justify left top)
 		)
-		(uuid "a988360e-7af7-584c-b319-e4a78723fa04")
+		(uuid "84f6ecd1-48e7-5404-be7d-c709facea39f")
+	)
+	(text "UART over USB-C"
+		(exclude_from_sim no)
+		(at 177.8 81.28 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "b8e2361b-0e78-582d-90e4-24af10b29365")
+	)
+	(text "Sources and deviations\n- Coupling capacitors only in PET (FPGA transmits), as BVF sheet 12. For PER they sit on the SSD.\n- M.2 connector Attend 123A-40M00 (Key M, 4.0 mm) instead of TE 1-2199230-6: that one was out of stock.\n- SMBus, DEVSLP and LED stay open: not needed for PCIe testing.\n- The 3.3 V of the slot comes only from +3V3_SSD (switchable), not from 3V3 as on the BVF.\n- Clock: Si52112-B3 and crystal as BVF sheet 12 (DIFF2 = FPGA, DIFF1 = slot).\n- USB-UART on board instead of a pin header (BVF J6); the UART0 buffer U21 of the BVF stays.\n- CC1/CC2 with 5.1k each to GND instead of PTN5150A: the board is only a USB device here (TI SLVSFJ9, Rd 5.1k).\n- 100k instead of 10k + diode at the UART input (BVF R255/D17): barely back-feeds the CP2102N without USB.\n- CP2102N powered from USB: datasheet p. 5; RST 1k and VBUS divider 22.1k/47.5k: p. 7-9.\n- PERST# is driven with 3.3 V by the FPGA. R107 (1k) limits the current into the SSD while its rail is lowered: about 1 mA at 2.0 V.\n- CLKREQ# and PEWAKE# follow the SSD rail and may be misread as low at low rail voltages."
+		(exclude_from_sim no)
+		(at 15.24 182.88 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "c8790f8a-d5d7-5093-852c-7b5b548c12a3")
 	)
 	(text "M.2 Key M, PCIe Gen2 x4 (FPGA = Root Port)"
 		(exclude_from_sim no)
@@ -4581,17 +4592,6 @@
 			(justify left top)
 		)
 		(uuid "e9ad6df9-5ac5-591c-bcf7-3a609d59c04d")
-	)
-	(text "Sources and deviations\n- Coupling capacitors only in PET (FPGA transmits), as BVF sheet 12. For PER they sit on the SSD.\n- M.2 connector Attend 123A-40M00 (Key M, 4.0 mm) instead of TE 1-2199230-6: that one was out of stock.\n- SMBus, DEVSLP and LED stay open: not needed for PCIe testing.\n- The 3.3 V of the slot comes only from +3V3_SSD (switchable), not from 3V3 as on the BVF.\n- Clock: Si52112-B3 and crystal as BVF sheet 12 (DIFF2 = FPGA, DIFF1 = slot).\n- USB-UART on board instead of a pin header (BVF J6); the UART0 buffer U21 of the BVF stays.\n- CC1/CC2 with 5.1k each to GND instead of PTN5150A: the board is only a USB device here (TI SLVSFJ9, Rd 5.1k).\n- 100k instead of 10k + diode at the UART input (BVF R255/D17): barely back-feeds the CP2102N without USB.\n- CP2102N powered from USB: datasheet p. 5; RST 1k and VBUS divider 22.1k/47.5k: p. 7-9.\n- PERST# is driven with 3.3 V by the FPGA. R107 (1k) limits the current into the SSD while its rail is lowered: about 1 mA at 2.0 V.\n- CLKREQ# and PEWAKE# follow the SSD rail and may be misread as low at low rail voltages."
-		(exclude_from_sim no)
-		(at 15.24 182.88 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "f7f336c1-5d6c-5aaf-8803-cace44042095")
 	)
 	(junction
 		(at 264.16 132.08)
@@ -4942,176 +4942,176 @@
 		(uuid "fddc415a-ad69-57c6-ac1c-178b80567ffd")
 	)
 	(no_connect
-		(at 109.22 129.54)
-		(uuid "008ebcbf-d0c8-5ed3-bad7-e8bf50986e56")
-	)
-	(no_connect
-		(at 314.96 137.16)
-		(uuid "01e333a7-1c9b-5930-8ea8-7d6e4b67a1dc")
-	)
-	(no_connect
-		(at 314.96 147.32)
-		(uuid "023af47a-f28a-5dda-a42a-7612e90d9e57")
-	)
-	(no_connect
-		(at 109.22 116.84)
-		(uuid "10f429e7-9f84-51b1-b064-99bc900000c8")
-	)
-	(no_connect
-		(at 109.22 142.24)
-		(uuid "1ff399bc-f245-5ab1-a6aa-95cf5fc043c6")
-	)
-	(no_connect
-		(at 109.22 111.76)
-		(uuid "280d6677-f1d7-5a9f-bafe-15160642d4f5")
-	)
-	(no_connect
-		(at 314.96 121.92)
-		(uuid "2d42b527-25bb-5951-ab8a-44b3421e3343")
-	)
-	(no_connect
-		(at 314.96 127)
-		(uuid "2f0fc0a6-1501-5566-8448-0b9954f4545f")
-	)
-	(no_connect
-		(at 109.22 114.3)
-		(uuid "33a84377-48ed-5405-9f69-1307fde8045e")
-	)
-	(no_connect
-		(at 314.96 139.7)
-		(uuid "47aeb087-7b88-5588-bbf7-99814535799c")
-	)
-	(no_connect
-		(at 109.22 106.68)
-		(uuid "48783f79-62f0-5767-87cb-b39b0f54d857")
-	)
-	(no_connect
-		(at 109.22 139.7)
-		(uuid "4a94c80f-8dfe-559b-b057-c4e3bb5bd61d")
-	)
-	(no_connect
-		(at 314.96 160.02)
-		(uuid "4db4475b-24d7-5ae7-9595-09c2a9740e8c")
-	)
-	(no_connect
-		(at 314.96 132.08)
-		(uuid "4f38dabf-609f-5e01-bd93-85140e5f6d73")
-	)
-	(no_connect
-		(at 109.22 101.6)
-		(uuid "569492c7-717a-5446-9132-4c74e5a3ffd4")
-	)
-	(no_connect
-		(at 195.58 132.08)
-		(uuid "5d166f6e-3541-5ca2-9e09-f704046b286b")
-	)
-	(no_connect
-		(at 109.22 134.62)
-		(uuid "6912d0e7-76b2-5607-a7ee-d320a8936531")
-	)
-	(no_connect
-		(at 195.58 134.62)
-		(uuid "6c4728cb-5a8f-519b-a264-ba455d42cb98")
-	)
-	(no_connect
-		(at 109.22 91.44)
-		(uuid "77473e68-e859-5e07-9f5e-18756da2f4db")
-	)
-	(no_connect
-		(at 109.22 137.16)
-		(uuid "7acbc3cf-73d3-5ce7-a328-38a932c48759")
-	)
-	(no_connect
-		(at 314.96 114.3)
-		(uuid "7c233f0f-2c5e-5e0b-b277-7ed13a29bd00")
-	)
-	(no_connect
-		(at 109.22 99.06)
-		(uuid "816545d3-7716-5ed3-b5d8-8a84c5ee925a")
-	)
-	(no_connect
-		(at 314.96 144.78)
-		(uuid "852887ef-fdbe-5f3d-a0f1-f2b2488e3dd2")
-	)
-	(no_connect
-		(at 109.22 144.78)
-		(uuid "87bbfcff-e20d-5121-86ba-a528180ccde9")
-	)
-	(no_connect
-		(at 314.96 134.62)
-		(uuid "90736da0-a882-54a3-856c-a13245847485")
-	)
-	(no_connect
-		(at 314.96 129.54)
-		(uuid "963b7713-a350-573d-8edf-89112d3cf076")
-	)
-	(no_connect
-		(at 314.96 124.46)
-		(uuid "9f38dfdc-5b85-5a34-8884-286683d912bd")
-	)
-	(no_connect
-		(at 109.22 121.92)
-		(uuid "a2a38ca6-5d73-5b42-b733-dc8294e91013")
-	)
-	(no_connect
-		(at 314.96 142.24)
-		(uuid "a377066f-ad45-5121-8a5c-c67a44209fa6")
-	)
-	(no_connect
-		(at 109.22 127)
-		(uuid "bd5b9ff7-d6e8-5042-8aca-a20fd7caf345")
-	)
-	(no_connect
-		(at 109.22 132.08)
-		(uuid "bde5607a-4b56-5f01-9b61-865bc5378891")
+		(at 314.96 149.86)
+		(uuid "0070735f-b1a8-569a-ba37-b78881d79fe4")
 	)
 	(no_connect
 		(at 109.22 109.22)
-		(uuid "c5c6690a-61f0-52ca-b50b-50ddeca2518a")
-	)
-	(no_connect
-		(at 314.96 154.94)
-		(uuid "cc4f6319-2a66-5c5b-bcdf-dec93f745f53")
-	)
-	(no_connect
-		(at 314.96 157.48)
-		(uuid "d1b57e81-cf49-5ae5-8e78-37ec763bef90")
-	)
-	(no_connect
-		(at 109.22 119.38)
-		(uuid "d2097126-b572-58ed-8f03-0dd78037cf4f")
-	)
-	(no_connect
-		(at 109.22 96.52)
-		(uuid "d2af2703-27db-5f64-806b-aba557725bdf")
-	)
-	(no_connect
-		(at 314.96 119.38)
-		(uuid "d32d7f7e-f241-5ce1-9b43-9ea744809c1a")
-	)
-	(no_connect
-		(at 314.96 149.86)
-		(uuid "dd3a799f-989d-5489-8f34-f4366b84e5e9")
-	)
-	(no_connect
-		(at 109.22 124.46)
-		(uuid "dd70b281-a5e5-5def-9a3b-13c0d9882514")
+		(uuid "008ebcbf-d0c8-5ed3-bad7-e8bf50986e56")
 	)
 	(no_connect
 		(at 314.96 116.84)
-		(uuid "e1aadf7f-993b-5ce3-a1d4-8bb2bcd8bf88")
+		(uuid "023af47a-f28a-5dda-a42a-7612e90d9e57")
 	)
 	(no_connect
 		(at 109.22 93.98)
-		(uuid "eb24b630-52aa-5f46-91d5-510d72938623")
+		(uuid "10f429e7-9f84-51b1-b064-99bc900000c8")
+	)
+	(no_connect
+		(at 109.22 129.54)
+		(uuid "11763399-5e46-5200-be17-e25c7857c579")
+	)
+	(no_connect
+		(at 109.22 121.92)
+		(uuid "1ff399bc-f245-5ab1-a6aa-95cf5fc043c6")
+	)
+	(no_connect
+		(at 314.96 134.62)
+		(uuid "267463c3-e040-58dd-aea5-28c04f7fb6b3")
+	)
+	(no_connect
+		(at 109.22 142.24)
+		(uuid "267f6112-55fa-5f82-9b38-a5b4b1006ce6")
+	)
+	(no_connect
+		(at 109.22 91.44)
+		(uuid "33a84377-48ed-5405-9f69-1307fde8045e")
+	)
+	(no_connect
+		(at 109.22 119.38)
+		(uuid "4a94c80f-8dfe-559b-b057-c4e3bb5bd61d")
+	)
+	(no_connect
+		(at 314.96 147.32)
+		(uuid "4d437fab-7603-5f9b-8cfc-a589539abaa2")
+	)
+	(no_connect
+		(at 314.96 129.54)
+		(uuid "4db4475b-24d7-5ae7-9595-09c2a9740e8c")
+	)
+	(no_connect
+		(at 109.22 132.08)
+		(uuid "5f1aad25-b41a-5f41-8935-7af2487b0968")
+	)
+	(no_connect
+		(at 109.22 114.3)
+		(uuid "6912d0e7-76b2-5607-a7ee-d320a8936531")
+	)
+	(no_connect
+		(at 314.96 142.24)
+		(uuid "6ceaf885-8113-5e25-b40f-593e47890fe7")
+	)
+	(no_connect
+		(at 109.22 116.84)
+		(uuid "7acbc3cf-73d3-5ce7-a328-38a932c48759")
+	)
+	(no_connect
+		(at 109.22 144.78)
+		(uuid "7da9da1b-1787-575a-8b74-68a3c0ce5fd9")
+	)
+	(no_connect
+		(at 109.22 134.62)
+		(uuid "8025bfa0-e00f-58cc-b5f7-5e86d7a5160e")
+	)
+	(no_connect
+		(at 314.96 157.48)
+		(uuid "8355350d-1c2e-5fdf-858e-a0ce08ebf4f4")
+	)
+	(no_connect
+		(at 314.96 114.3)
+		(uuid "852887ef-fdbe-5f3d-a0f1-f2b2488e3dd2")
+	)
+	(no_connect
+		(at 109.22 124.46)
+		(uuid "87bbfcff-e20d-5121-86ba-a528180ccde9")
+	)
+	(no_connect
+		(at 314.96 154.94)
+		(uuid "88d369d2-ef8c-5e76-ad4f-3042f9417836")
+	)
+	(no_connect
+		(at 109.22 127)
+		(uuid "91e847b1-d282-5ed1-976a-785b534ea184")
+	)
+	(no_connect
+		(at 109.22 139.7)
+		(uuid "95738e45-9ce4-5b9b-ad63-bfb9298f8791")
+	)
+	(no_connect
+		(at 314.96 160.02)
+		(uuid "9582c9ff-aef0-52a0-8ed5-33609750d26d")
+	)
+	(no_connect
+		(at 195.58 134.62)
+		(uuid "98bc55da-5197-58fe-b553-81c100213280")
 	)
 	(no_connect
 		(at 314.96 152.4)
+		(uuid "9dd442cf-678a-50e8-8b3e-dcf31b686512")
+	)
+	(no_connect
+		(at 109.22 99.06)
+		(uuid "a2a38ca6-5d73-5b42-b733-dc8294e91013")
+	)
+	(no_connect
+		(at 314.96 132.08)
+		(uuid "ab6dd3f8-ebe1-56b9-a420-804ed31a8018")
+	)
+	(no_connect
+		(at 314.96 144.78)
+		(uuid "acb8c8e0-9249-5b00-9d7e-1d02bdfb0763")
+	)
+	(no_connect
+		(at 109.22 106.68)
+		(uuid "bd5b9ff7-d6e8-5042-8aca-a20fd7caf345")
+	)
+	(no_connect
+		(at 109.22 111.76)
+		(uuid "bde5607a-4b56-5f01-9b61-865bc5378891")
+	)
+	(no_connect
+		(at 314.96 139.7)
+		(uuid "c2225dff-f1ef-52d5-bff0-69c3fdf0cff1")
+	)
+	(no_connect
+		(at 314.96 137.16)
+		(uuid "c7202bd7-adf4-5dc0-8f61-ca3cfc5e4dd5")
+	)
+	(no_connect
+		(at 314.96 124.46)
+		(uuid "cc4f6319-2a66-5c5b-bcdf-dec93f745f53")
+	)
+	(no_connect
+		(at 109.22 137.16)
+		(uuid "cf3998ee-8123-5896-abf6-dd50e95dcd44")
+	)
+	(no_connect
+		(at 314.96 127)
+		(uuid "d1b57e81-cf49-5ae5-8e78-37ec763bef90")
+	)
+	(no_connect
+		(at 109.22 96.52)
+		(uuid "d2097126-b572-58ed-8f03-0dd78037cf4f")
+	)
+	(no_connect
+		(at 314.96 119.38)
+		(uuid "dd3a799f-989d-5489-8f34-f4366b84e5e9")
+	)
+	(no_connect
+		(at 109.22 101.6)
+		(uuid "dd70b281-a5e5-5def-9a3b-13c0d9882514")
+	)
+	(no_connect
+		(at 195.58 132.08)
+		(uuid "e7d8b455-0c53-58f1-90a1-5a5981f115a0")
+	)
+	(no_connect
+		(at 314.96 121.92)
 		(uuid "f7487377-f5fd-556b-bbd8-e18d69a70e6d")
 	)
 	(wire
 		(pts
-			(xy 228.6 30.48) (xy 228.6 33.02)
+			(xy 238.76 30.48) (xy 241.3 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5121,7 +5121,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 27.94) (xy 147.32 27.94)
+			(xy 111.76 45.72) (xy 111.76 48.26)
 		)
 		(stroke
 			(width 0)
@@ -5131,7 +5131,17 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 187.96) (xy 203.2 190.5)
+			(xy 368.3 106.68) (xy 370.84 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02bc287b-1459-5054-831f-92d14fdb0b48")
+	)
+	(wire
+		(pts
+			(xy 228.6 167.64) (xy 228.6 170.18)
 		)
 		(stroke
 			(width 0)
@@ -5141,7 +5151,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 76.2) (xy 111.76 76.2)
+			(xy 109.22 66.04) (xy 111.76 66.04)
 		)
 		(stroke
 			(width 0)
@@ -5151,7 +5161,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 109.22) (xy 147.32 109.22)
+			(xy 109.22 104.14) (xy 124.46 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5161,7 +5171,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 55.88) (xy 271.78 55.88)
+			(xy 279.4 40.64) (xy 297.18 40.64)
 		)
 		(stroke
 			(width 0)
@@ -5171,7 +5181,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 30.48) (xy 111.76 33.02)
+			(xy 109.22 43.18) (xy 111.76 43.18)
 		)
 		(stroke
 			(width 0)
@@ -5181,7 +5191,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 78.74) (xy 73.66 78.74)
+			(xy 66.04 63.5) (xy 73.66 63.5)
 		)
 		(stroke
 			(width 0)
@@ -5191,7 +5201,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 53.34) (xy 73.66 53.34)
+			(xy 66.04 48.26) (xy 73.66 48.26)
 		)
 		(stroke
 			(width 0)
@@ -5201,7 +5211,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 38.1) (xy 60.96 38.1)
+			(xy 66.04 38.1) (xy 73.66 38.1)
 		)
 		(stroke
 			(width 0)
@@ -5211,7 +5221,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 149.86) (xy 200.66 152.4)
+			(xy 200.66 139.7) (xy 200.66 142.24)
 		)
 		(stroke
 			(width 0)
@@ -5221,7 +5231,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 139.7) (xy 200.66 139.7)
+			(xy 195.58 124.46) (xy 198.12 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5231,7 +5241,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 187.96) (xy 229.87 187.96)
+			(xy 177.8 187.96) (xy 179.07 187.96)
 		)
 		(stroke
 			(width 0)
@@ -5241,7 +5251,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 86.36) (xy 111.76 86.36)
+			(xy 109.22 76.2) (xy 111.76 76.2)
 		)
 		(stroke
 			(width 0)
@@ -5251,7 +5261,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 33.02) (xy 73.66 33.02)
+			(xy 53.34 33.02) (xy 66.04 33.02)
 		)
 		(stroke
 			(width 0)
@@ -5261,7 +5271,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 167.64) (xy 60.96 167.64)
+			(xy 157.48 104.14) (xy 157.48 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5271,7 +5281,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 60.96) (xy 111.76 63.5)
+			(xy 109.22 86.36) (xy 111.76 86.36)
 		)
 		(stroke
 			(width 0)
@@ -5281,7 +5291,7 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 99.06) (xy 345.44 99.06)
+			(xy 281.94 152.4) (xy 287.02 152.4)
 		)
 		(stroke
 			(width 0)
@@ -5291,7 +5301,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 76.2) (xy 111.76 78.74)
+			(xy 111.76 66.04) (xy 111.76 68.58)
 		)
 		(stroke
 			(width 0)
@@ -5301,7 +5311,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 114.3) (xy 200.66 114.3)
+			(xy 208.28 99.06) (xy 208.28 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5311,7 +5321,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 55.88) (xy 111.76 55.88)
+			(xy 137.16 27.94) (xy 137.16 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5321,7 +5331,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 144.78) (xy 200.66 144.78)
+			(xy 198.12 124.46) (xy 198.12 127)
 		)
 		(stroke
 			(width 0)
@@ -5331,7 +5341,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 124.46) (xy 55.88 124.46)
+			(xy 40.64 114.3) (xy 45.72 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5341,7 +5351,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 71.12) (xy 111.76 73.66)
+			(xy 111.76 60.96) (xy 111.76 63.5)
 		)
 		(stroke
 			(width 0)
@@ -5351,7 +5361,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 58.42) (xy 210.82 60.96)
+			(xy 223.52 53.34) (xy 228.6 53.34)
 		)
 		(stroke
 			(width 0)
@@ -5361,7 +5371,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 114.3) (xy 266.7 116.84)
+			(xy 266.7 114.3) (xy 276.86 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5371,7 +5381,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 38.1) (xy 73.66 38.1)
+			(xy 40.64 33.02) (xy 48.26 33.02)
 		)
 		(stroke
 			(width 0)
@@ -5381,7 +5391,17 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 55.88) (xy 111.76 58.42)
+			(xy 370.84 106.68) (xy 370.84 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d14aab9-fdea-5f24-accc-30c00ecba654")
+	)
+	(wire
+		(pts
+			(xy 109.22 81.28) (xy 111.76 81.28)
 		)
 		(stroke
 			(width 0)
@@ -5391,7 +5411,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 38.1) (xy 111.76 38.1)
+			(xy 109.22 27.94) (xy 111.76 27.94)
 		)
 		(stroke
 			(width 0)
@@ -5401,7 +5421,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 27.94) (xy 157.48 30.48)
+			(xy 147.32 27.94) (xy 157.48 27.94)
 		)
 		(stroke
 			(width 0)
@@ -5411,7 +5431,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 114.3) (xy 147.32 116.84)
+			(xy 152.4 104.14) (xy 157.48 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5421,7 +5441,7 @@
 	)
 	(wire
 		(pts
-			(xy 370.84 106.68) (xy 370.84 116.84)
+			(xy 368.3 109.22) (xy 375.92 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5431,7 +5451,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 132.08) (xy 251.46 132.08)
+			(xy 266.7 114.3) (xy 266.7 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5441,7 +5461,7 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 109.22) (xy 345.44 109.22)
+			(xy 332.74 99.06) (xy 345.44 99.06)
 		)
 		(stroke
 			(width 0)
@@ -5451,7 +5471,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 121.92) (xy 198.12 121.92)
+			(xy 228.6 99.06) (xy 233.68 99.06)
 		)
 		(stroke
 			(width 0)
@@ -5461,7 +5481,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 30.48) (xy 198.12 30.48)
+			(xy 91.44 165.1) (xy 91.44 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5471,7 +5491,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 43.18) (xy 111.76 45.72)
+			(xy 111.76 33.02) (xy 111.76 35.56)
 		)
 		(stroke
 			(width 0)
@@ -5481,7 +5501,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 40.64) (xy 297.18 40.64)
+			(xy 279.4 30.48) (xy 299.72 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5491,7 +5511,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 187.96) (xy 228.6 190.5)
+			(xy 177.8 187.96) (xy 177.8 190.5)
 		)
 		(stroke
 			(width 0)
@@ -5501,7 +5521,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 35.56) (xy 111.76 38.1)
+			(xy 109.22 48.26) (xy 111.76 48.26)
 		)
 		(stroke
 			(width 0)
@@ -5511,7 +5531,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 30.48) (xy 218.44 33.02)
+			(xy 228.6 30.48) (xy 238.76 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5521,7 +5541,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 165.1) (xy 124.46 167.64)
+			(xy 58.42 165.1) (xy 58.42 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5531,7 +5551,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 48.26) (xy 111.76 48.26)
+			(xy 109.22 38.1) (xy 111.76 38.1)
 		)
 		(stroke
 			(width 0)
@@ -5541,7 +5561,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 58.42) (xy 220.98 58.42)
+			(xy 220.98 48.26) (xy 220.98 50.8)
 		)
 		(stroke
 			(width 0)
@@ -5551,7 +5571,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 53.34) (xy 228.6 53.34)
+			(xy 220.98 48.26) (xy 241.3 48.26)
 		)
 		(stroke
 			(width 0)
@@ -5561,7 +5581,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 104.14) (xy 200.66 104.14)
+			(xy 271.78 55.88) (xy 271.78 58.42)
 		)
 		(stroke
 			(width 0)
@@ -5571,7 +5591,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 121.92) (xy 287.02 121.92)
+			(xy 281.94 114.3) (xy 287.02 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5581,7 +5601,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 99.06) (xy 200.66 101.6)
+			(xy 195.58 99.06) (xy 200.66 99.06)
 		)
 		(stroke
 			(width 0)
@@ -5591,7 +5611,17 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 152.4) (xy 287.02 152.4)
+			(xy 383.54 116.84) (xy 393.7 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30809ca7-420f-546f-ac4c-440cfd186107")
+	)
+	(wire
+		(pts
+			(xy 264.16 132.08) (xy 264.16 134.62)
 		)
 		(stroke
 			(width 0)
@@ -5601,7 +5631,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 68.58) (xy 111.76 68.58)
+			(xy 109.22 58.42) (xy 111.76 58.42)
 		)
 		(stroke
 			(width 0)
@@ -5611,7 +5641,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 124.46) (xy 73.66 124.46)
+			(xy 45.72 114.3) (xy 63.5 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5621,7 +5651,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 114.3) (xy 73.66 114.3)
+			(xy 40.64 93.98) (xy 73.66 93.98)
 		)
 		(stroke
 			(width 0)
@@ -5631,7 +5661,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 114.3) (xy 45.72 114.3)
+			(xy 40.64 96.52) (xy 73.66 96.52)
 		)
 		(stroke
 			(width 0)
@@ -5641,7 +5671,7 @@
 	)
 	(wire
 		(pts
-			(xy 292.1 35.56) (xy 299.72 35.56)
+			(xy 210.82 58.42) (xy 210.82 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5651,7 +5681,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 187.96) (xy 204.47 187.96)
+			(xy 228.6 167.64) (xy 229.87 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5661,7 +5691,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 71.12) (xy 111.76 71.12)
+			(xy 109.22 60.96) (xy 111.76 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5671,7 +5701,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 149.86) (xy 200.66 149.86)
+			(xy 195.58 139.7) (xy 200.66 139.7)
 		)
 		(stroke
 			(width 0)
@@ -5681,7 +5711,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 167.64) (xy 179.07 167.64)
+			(xy 200.66 144.78) (xy 200.66 147.32)
 		)
 		(stroke
 			(width 0)
@@ -5691,7 +5721,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 119.38) (xy 200.66 119.38)
+			(xy 195.58 114.3) (xy 200.66 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5701,7 +5731,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 30.48) (xy 238.76 33.02)
+			(xy 226.06 30.48) (xy 228.6 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5711,7 +5741,7 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 157.48) (xy 27.94 157.48)
+			(xy 144.78 114.3) (xy 147.32 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5721,7 +5751,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 124.46) (xy 200.66 124.46)
+			(xy 198.12 119.38) (xy 200.66 119.38)
 		)
 		(stroke
 			(width 0)
@@ -5731,7 +5761,7 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 53.34) (xy 271.78 55.88)
+			(xy 292.1 45.72) (xy 297.18 45.72)
 		)
 		(stroke
 			(width 0)
@@ -5741,7 +5771,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 106.68) (xy 73.66 106.68)
+			(xy 40.64 88.9) (xy 73.66 88.9)
 		)
 		(stroke
 			(width 0)
@@ -5751,7 +5781,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 33.02) (xy 111.76 35.56)
+			(xy 109.22 45.72) (xy 111.76 45.72)
 		)
 		(stroke
 			(width 0)
@@ -5761,7 +5791,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 114.3) (xy 266.7 114.3)
+			(xy 264.16 99.06) (xy 274.32 99.06)
 		)
 		(stroke
 			(width 0)
@@ -5771,7 +5801,7 @@
 	)
 	(wire
 		(pts
-			(xy 383.54 116.84) (xy 383.54 119.38)
+			(xy 368.3 116.84) (xy 370.84 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5781,7 +5811,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 109.22) (xy 375.92 109.22)
+			(xy 314.96 109.22) (xy 345.44 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5791,7 +5821,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 45.72) (xy 111.76 45.72)
+			(xy 109.22 35.56) (xy 111.76 35.56)
 		)
 		(stroke
 			(width 0)
@@ -5801,7 +5831,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 119.38) (xy 55.88 119.38)
+			(xy 55.88 106.68) (xy 73.66 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5811,7 +5841,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 99.06) (xy 218.44 101.6)
+			(xy 200.66 99.06) (xy 208.28 99.06)
 		)
 		(stroke
 			(width 0)
@@ -5821,7 +5851,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 81.28) (xy 73.66 81.28)
+			(xy 40.64 63.5) (xy 48.26 63.5)
 		)
 		(stroke
 			(width 0)
@@ -5831,7 +5861,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 38.1) (xy 111.76 40.64)
+			(xy 111.76 27.94) (xy 111.76 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5841,7 +5871,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 104.14) (xy 124.46 104.14)
+			(xy 111.76 78.74) (xy 111.76 81.28)
 		)
 		(stroke
 			(width 0)
@@ -5851,7 +5881,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 60.96) (xy 111.76 60.96)
+			(xy 157.48 27.94) (xy 157.48 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5861,7 +5891,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 58.42) (xy 271.78 58.42)
+			(xy 266.7 45.72) (xy 287.02 45.72)
 		)
 		(stroke
 			(width 0)
@@ -5871,7 +5901,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 114.3) (xy 147.32 114.3)
+			(xy 147.32 104.14) (xy 152.4 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5881,7 +5911,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 53.34) (xy 271.78 53.34)
+			(xy 266.7 40.64) (xy 274.32 40.64)
 		)
 		(stroke
 			(width 0)
@@ -5891,7 +5921,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 149.86) (xy 281.94 152.4)
+			(xy 276.86 137.16) (xy 287.02 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5901,7 +5931,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 119.38) (xy 276.86 121.92)
+			(xy 276.86 114.3) (xy 281.94 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5911,7 +5941,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 48.26) (xy 220.98 50.8)
+			(xy 210.82 30.48) (xy 210.82 33.02)
 		)
 		(stroke
 			(width 0)
@@ -5921,7 +5951,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 48.26) (xy 60.96 48.26)
+			(xy 40.64 43.18) (xy 48.26 43.18)
 		)
 		(stroke
 			(width 0)
@@ -5931,7 +5961,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 48.26) (xy 203.2 50.8)
+			(xy 228.6 30.48) (xy 228.6 33.02)
 		)
 		(stroke
 			(width 0)
@@ -5941,7 +5971,7 @@
 	)
 	(wire
 		(pts
-			(xy 292.1 45.72) (xy 297.18 45.72)
+			(xy 292.1 35.56) (xy 299.72 35.56)
 		)
 		(stroke
 			(width 0)
@@ -5951,7 +5981,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 83.82) (xy 111.76 86.36)
+			(xy 111.76 73.66) (xy 111.76 76.2)
 		)
 		(stroke
 			(width 0)
@@ -5961,7 +5991,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 40.64) (xy 274.32 40.64)
+			(xy 266.7 30.48) (xy 274.32 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5971,7 +6001,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 30.48) (xy 228.6 30.48)
+			(xy 193.04 30.48) (xy 198.12 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5981,7 +6011,7 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 99.06) (xy 287.02 99.06)
+			(xy 228.6 187.96) (xy 228.6 190.5)
 		)
 		(stroke
 			(width 0)
@@ -5991,7 +6021,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 167.64) (xy 229.87 167.64)
+			(xy 177.8 167.64) (xy 179.07 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6001,7 +6031,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 101.6) (xy 200.66 101.6)
+			(xy 271.78 53.34) (xy 271.78 55.88)
 		)
 		(stroke
 			(width 0)
@@ -6011,7 +6041,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 106.68) (xy 370.84 106.68)
+			(xy 368.3 99.06) (xy 375.92 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6021,7 +6051,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 104.14) (xy 147.32 104.14)
+			(xy 111.76 81.28) (xy 111.76 83.82)
 		)
 		(stroke
 			(width 0)
@@ -6031,7 +6061,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 78.74) (xy 111.76 81.28)
+			(xy 111.76 68.58) (xy 111.76 71.12)
 		)
 		(stroke
 			(width 0)
@@ -6041,7 +6071,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 142.24) (xy 287.02 142.24)
+			(xy 281.94 129.54) (xy 281.94 132.08)
 		)
 		(stroke
 			(width 0)
@@ -6051,7 +6081,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 30.48) (xy 111.76 30.48)
+			(xy 55.88 124.46) (xy 73.66 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6061,7 +6091,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 83.82) (xy 111.76 83.82)
+			(xy 109.22 73.66) (xy 111.76 73.66)
 		)
 		(stroke
 			(width 0)
@@ -6071,7 +6101,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 144.78) (xy 200.66 147.32)
+			(xy 195.58 147.32) (xy 200.66 147.32)
 		)
 		(stroke
 			(width 0)
@@ -6081,7 +6111,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 99.06) (xy 264.16 101.6)
+			(xy 228.6 187.96) (xy 229.87 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6091,7 +6121,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 35.56) (xy 111.76 35.56)
+			(xy 55.88 129.54) (xy 73.66 129.54)
 		)
 		(stroke
 			(width 0)
@@ -6101,7 +6131,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 111.76) (xy 200.66 111.76)
+			(xy 218.44 99.06) (xy 228.6 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6111,7 +6141,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 129.54) (xy 281.94 132.08)
+			(xy 246.38 114.3) (xy 256.54 114.3)
 		)
 		(stroke
 			(width 0)
@@ -6121,7 +6151,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 73.66) (xy 73.66 73.66)
+			(xy 53.34 63.5) (xy 66.04 63.5)
 		)
 		(stroke
 			(width 0)
@@ -6131,7 +6161,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 58.42) (xy 111.76 60.96)
+			(xy 109.22 83.82) (xy 111.76 83.82)
 		)
 		(stroke
 			(width 0)
@@ -6141,7 +6171,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 88.9) (xy 73.66 88.9)
+			(xy 40.64 73.66) (xy 73.66 73.66)
 		)
 		(stroke
 			(width 0)
@@ -6151,7 +6181,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 187.96) (xy 179.07 187.96)
+			(xy 203.2 167.64) (xy 204.47 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6161,7 +6191,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 27.94) (xy 119.38 27.94)
+			(xy 111.76 38.1) (xy 111.76 40.64)
 		)
 		(stroke
 			(width 0)
@@ -6171,7 +6201,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 99.06) (xy 200.66 99.06)
+			(xy 266.7 58.42) (xy 271.78 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6181,7 +6211,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 129.54) (xy 73.66 129.54)
+			(xy 55.88 119.38) (xy 73.66 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6191,7 +6221,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 114.3) (xy 256.54 116.84)
+			(xy 256.54 114.3) (xy 266.7 114.3)
 		)
 		(stroke
 			(width 0)
@@ -6201,7 +6231,7 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 116.84) (xy 345.44 116.84)
+			(xy 332.74 96.52) (xy 332.74 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6211,7 +6241,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 99.06) (xy 233.68 99.06)
+			(xy 208.28 99.06) (xy 218.44 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6221,7 +6251,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 30.48) (xy 299.72 30.48)
+			(xy 210.82 58.42) (xy 220.98 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6231,7 +6261,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 142.24) (xy 200.66 142.24)
+			(xy 195.58 127) (xy 198.12 127)
 		)
 		(stroke
 			(width 0)
@@ -6241,7 +6271,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 165.1) (xy 58.42 167.64)
+			(xy 147.32 114.3) (xy 147.32 116.84)
 		)
 		(stroke
 			(width 0)
@@ -6251,7 +6281,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 58.42) (xy 233.68 58.42)
+			(xy 220.98 55.88) (xy 220.98 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6261,7 +6291,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 78.74) (xy 111.76 78.74)
+			(xy 109.22 68.58) (xy 111.76 68.58)
 		)
 		(stroke
 			(width 0)
@@ -6271,7 +6301,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 27.94) (xy 127 30.48)
+			(xy 119.38 27.94) (xy 127 27.94)
 		)
 		(stroke
 			(width 0)
@@ -6281,7 +6311,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 124.46) (xy 198.12 124.46)
+			(xy 195.58 119.38) (xy 198.12 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6291,7 +6321,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 43.18) (xy 73.66 43.18)
+			(xy 40.64 38.1) (xy 60.96 38.1)
 		)
 		(stroke
 			(width 0)
@@ -6301,7 +6331,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 132.08) (xy 281.94 132.08)
+			(xy 276.86 121.92) (xy 287.02 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6311,7 +6341,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 30.48) (xy 226.06 30.48)
+			(xy 124.46 167.64) (xy 127 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6321,7 +6351,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 119.38) (xy 73.66 119.38)
+			(xy 68.58 114.3) (xy 73.66 114.3)
 		)
 		(stroke
 			(width 0)
@@ -6331,7 +6361,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 68.58) (xy 111.76 71.12)
+			(xy 111.76 58.42) (xy 111.76 60.96)
 		)
 		(stroke
 			(width 0)
@@ -6341,7 +6371,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 30.48) (xy 210.82 30.48)
+			(xy 91.44 167.64) (xy 93.98 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6351,7 +6381,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 58.42) (xy 73.66 58.42)
+			(xy 53.34 53.34) (xy 66.04 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6361,7 +6391,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 99.06) (xy 375.92 99.06)
+			(xy 342.9 101.6) (xy 342.9 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6371,7 +6401,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 114.3) (xy 276.86 114.3)
+			(xy 274.32 99.06) (xy 287.02 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6381,7 +6411,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 152.4) (xy 281.94 154.94)
+			(xy 276.86 142.24) (xy 287.02 142.24)
 		)
 		(stroke
 			(width 0)
@@ -6391,7 +6421,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 114.3) (xy 281.94 114.3)
+			(xy 264.16 99.06) (xy 264.16 101.6)
 		)
 		(stroke
 			(width 0)
@@ -6401,7 +6431,7 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 55.88) (xy 271.78 58.42)
+			(xy 266.7 53.34) (xy 271.78 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6411,7 +6441,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 48.26) (xy 73.66 48.26)
+			(xy 66.04 43.18) (xy 73.66 43.18)
 		)
 		(stroke
 			(width 0)
@@ -6421,7 +6451,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 63.5) (xy 111.76 63.5)
+			(xy 109.22 53.34) (xy 111.76 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6431,7 +6461,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 104.14) (xy 147.32 109.22)
+			(xy 144.78 104.14) (xy 147.32 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6441,7 +6471,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 124.46) (xy 198.12 127)
+			(xy 198.12 119.38) (xy 198.12 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6451,7 +6481,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 81.28) (xy 111.76 83.82)
+			(xy 111.76 71.12) (xy 111.76 73.66)
 		)
 		(stroke
 			(width 0)
@@ -6461,7 +6491,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 53.34) (xy 48.26 53.34)
+			(xy 40.64 48.26) (xy 60.96 48.26)
 		)
 		(stroke
 			(width 0)
@@ -6471,7 +6501,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 86.36) (xy 73.66 86.36)
+			(xy 40.64 71.12) (xy 73.66 71.12)
 		)
 		(stroke
 			(width 0)
@@ -6481,7 +6511,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 66.04) (xy 111.76 66.04)
+			(xy 109.22 55.88) (xy 111.76 55.88)
 		)
 		(stroke
 			(width 0)
@@ -6491,7 +6521,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 43.18) (xy 48.26 43.18)
+			(xy 53.34 43.18) (xy 66.04 43.18)
 		)
 		(stroke
 			(width 0)
@@ -6501,7 +6531,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 187.96) (xy 177.8 190.5)
+			(xy 203.2 167.64) (xy 203.2 170.18)
 		)
 		(stroke
 			(width 0)
@@ -6511,7 +6541,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 27.94) (xy 157.48 27.94)
+			(xy 111.76 27.94) (xy 119.38 27.94)
 		)
 		(stroke
 			(width 0)
@@ -6521,7 +6551,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 104.14) (xy 157.48 104.14)
+			(xy 111.76 86.36) (xy 111.76 88.9)
 		)
 		(stroke
 			(width 0)
@@ -6531,7 +6561,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 119.38) (xy 198.12 121.92)
+			(xy 195.58 111.76) (xy 200.66 111.76)
 		)
 		(stroke
 			(width 0)
@@ -6541,7 +6571,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 106.68) (xy 200.66 106.68)
+			(xy 271.78 58.42) (xy 271.78 60.96)
 		)
 		(stroke
 			(width 0)
@@ -6551,7 +6581,7 @@
 	)
 	(wire
 		(pts
-			(xy 370.84 116.84) (xy 383.54 116.84)
+			(xy 342.9 116.84) (xy 342.9 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6561,7 +6591,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 99.06) (xy 218.44 99.06)
+			(xy 200.66 99.06) (xy 200.66 101.6)
 		)
 		(stroke
 			(width 0)
@@ -6571,7 +6601,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 73.66) (xy 111.76 76.2)
+			(xy 111.76 63.5) (xy 111.76 66.04)
 		)
 		(stroke
 			(width 0)
@@ -6581,7 +6611,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 43.18) (xy 111.76 43.18)
+			(xy 109.22 33.02) (xy 111.76 33.02)
 		)
 		(stroke
 			(width 0)
@@ -6591,7 +6621,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 96.52) (xy 73.66 96.52)
+			(xy 40.64 81.28) (xy 73.66 81.28)
 		)
 		(stroke
 			(width 0)
@@ -6601,7 +6631,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 45.72) (xy 287.02 45.72)
+			(xy 266.7 35.56) (xy 287.02 35.56)
 		)
 		(stroke
 			(width 0)
@@ -6611,7 +6641,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 167.64) (xy 177.8 170.18)
+			(xy 200.66 142.24) (xy 200.66 144.78)
 		)
 		(stroke
 			(width 0)
@@ -6621,7 +6651,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 73.66) (xy 111.76 73.66)
+			(xy 109.22 63.5) (xy 111.76 63.5)
 		)
 		(stroke
 			(width 0)
@@ -6631,7 +6661,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 132.08) (xy 264.16 132.08)
+			(xy 276.86 119.38) (xy 276.86 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6641,7 +6671,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 147.32) (xy 200.66 147.32)
+			(xy 198.12 124.46) (xy 200.66 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6651,7 +6681,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 116.84) (xy 370.84 116.84)
+			(xy 342.9 116.84) (xy 345.44 116.84)
 		)
 		(stroke
 			(width 0)
@@ -6661,7 +6691,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 58.42) (xy 111.76 58.42)
+			(xy 147.32 27.94) (xy 147.32 30.48)
 		)
 		(stroke
 			(width 0)
@@ -6671,7 +6701,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 30.48) (xy 238.76 30.48)
+			(xy 203.2 30.48) (xy 210.82 30.48)
 		)
 		(stroke
 			(width 0)
@@ -6681,7 +6711,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 99.06) (xy 208.28 99.06)
+			(xy 195.58 106.68) (xy 200.66 106.68)
 		)
 		(stroke
 			(width 0)
@@ -6691,7 +6721,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 99.06) (xy 208.28 104.14)
+			(xy 200.66 104.14) (xy 200.66 106.68)
 		)
 		(stroke
 			(width 0)
@@ -6701,7 +6731,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 27.94) (xy 111.76 30.48)
+			(xy 109.22 40.64) (xy 111.76 40.64)
 		)
 		(stroke
 			(width 0)
@@ -6711,7 +6741,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 114.3) (xy 63.5 114.3)
+			(xy 55.88 104.14) (xy 73.66 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6721,7 +6751,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 55.88) (xy 220.98 58.42)
+			(xy 203.2 48.26) (xy 220.98 48.26)
 		)
 		(stroke
 			(width 0)
@@ -6731,7 +6761,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 167.64) (xy 203.2 170.18)
+			(xy 200.66 147.32) (xy 200.66 149.86)
 		)
 		(stroke
 			(width 0)
@@ -6741,7 +6771,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 58.42) (xy 241.3 58.42)
+			(xy 203.2 48.26) (xy 203.2 50.8)
 		)
 		(stroke
 			(width 0)
@@ -6751,7 +6781,7 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 157.48) (xy 25.4 160.02)
+			(xy 147.32 104.14) (xy 147.32 109.22)
 		)
 		(stroke
 			(width 0)
@@ -6761,7 +6791,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 101.6) (xy 200.66 104.14)
+			(xy 195.58 101.6) (xy 200.66 101.6)
 		)
 		(stroke
 			(width 0)
@@ -6771,7 +6801,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 99.06) (xy 274.32 99.06)
+			(xy 203.2 187.96) (xy 204.47 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6781,7 +6811,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 53.34) (xy 111.76 53.34)
+			(xy 127 27.94) (xy 127 30.48)
 		)
 		(stroke
 			(width 0)
@@ -6791,7 +6821,17 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 27.94) (xy 147.32 30.48)
+			(xy 383.54 116.84) (xy 383.54 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aea7884c-70d4-57fc-8b13-fb6171a892d4")
+	)
+	(wire
+		(pts
+			(xy 137.16 27.94) (xy 147.32 27.94)
 		)
 		(stroke
 			(width 0)
@@ -6801,7 +6841,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 167.64) (xy 93.98 167.64)
+			(xy 25.4 157.48) (xy 27.94 157.48)
 		)
 		(stroke
 			(width 0)
@@ -6811,7 +6851,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 58.42) (xy 60.96 58.42)
+			(xy 66.04 53.34) (xy 73.66 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6821,7 +6861,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 165.1) (xy 91.44 167.64)
+			(xy 25.4 157.48) (xy 25.4 160.02)
 		)
 		(stroke
 			(width 0)
@@ -6831,7 +6871,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 33.02) (xy 111.76 33.02)
+			(xy 40.64 129.54) (xy 55.88 129.54)
 		)
 		(stroke
 			(width 0)
@@ -6841,7 +6881,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 71.12) (xy 73.66 71.12)
+			(xy 40.64 58.42) (xy 60.96 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6851,7 +6891,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 63.5) (xy 73.66 63.5)
+			(xy 40.64 53.34) (xy 48.26 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6861,7 +6901,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 63.5) (xy 111.76 66.04)
+			(xy 111.76 53.34) (xy 111.76 55.88)
 		)
 		(stroke
 			(width 0)
@@ -6871,7 +6911,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 104.14) (xy 73.66 104.14)
+			(xy 40.64 86.36) (xy 73.66 86.36)
 		)
 		(stroke
 			(width 0)
@@ -6881,7 +6921,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 167.64) (xy 204.47 167.64)
+			(xy 200.66 149.86) (xy 200.66 152.4)
 		)
 		(stroke
 			(width 0)
@@ -6891,7 +6931,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 139.7) (xy 200.66 142.24)
+			(xy 195.58 142.24) (xy 200.66 142.24)
 		)
 		(stroke
 			(width 0)
@@ -6901,7 +6941,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 30.48) (xy 210.82 33.02)
+			(xy 238.76 33.02) (xy 241.3 33.02)
 		)
 		(stroke
 			(width 0)
@@ -6911,7 +6951,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 149.86) (xy 287.02 149.86)
+			(xy 281.94 129.54) (xy 287.02 129.54)
 		)
 		(stroke
 			(width 0)
@@ -6921,7 +6961,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 114.3) (xy 256.54 114.3)
+			(xy 256.54 114.3) (xy 256.54 116.84)
 		)
 		(stroke
 			(width 0)
@@ -6931,7 +6971,7 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 101.6) (xy 345.44 101.6)
+			(xy 281.94 152.4) (xy 281.94 154.94)
 		)
 		(stroke
 			(width 0)
@@ -6941,7 +6981,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 104.14) (xy 157.48 106.68)
+			(xy 144.78 109.22) (xy 147.32 109.22)
 		)
 		(stroke
 			(width 0)
@@ -6961,7 +7001,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 27.94) (xy 111.76 27.94)
+			(xy 40.64 124.46) (xy 55.88 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6971,7 +7011,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 33.02) (xy 241.3 33.02)
+			(xy 218.44 30.48) (xy 226.06 30.48)
 		)
 		(stroke
 			(width 0)
@@ -6981,7 +7021,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 147.32) (xy 200.66 149.86)
+			(xy 195.58 149.86) (xy 200.66 149.86)
 		)
 		(stroke
 			(width 0)
@@ -6991,7 +7031,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 27.94) (xy 137.16 27.94)
+			(xy 111.76 43.18) (xy 111.76 45.72)
 		)
 		(stroke
 			(width 0)
@@ -7001,7 +7041,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 30.48) (xy 241.3 30.48)
+			(xy 210.82 30.48) (xy 218.44 30.48)
 		)
 		(stroke
 			(width 0)
@@ -7011,7 +7051,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 119.38) (xy 198.12 119.38)
+			(xy 218.44 99.06) (xy 218.44 101.6)
 		)
 		(stroke
 			(width 0)
@@ -7021,7 +7061,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 99.06) (xy 228.6 99.06)
+			(xy 200.66 101.6) (xy 200.66 104.14)
 		)
 		(stroke
 			(width 0)
@@ -7031,7 +7071,7 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 116.84) (xy 342.9 119.38)
+			(xy 342.9 101.6) (xy 345.44 101.6)
 		)
 		(stroke
 			(width 0)
@@ -7041,7 +7081,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 30.48) (xy 218.44 30.48)
+			(xy 124.46 165.1) (xy 124.46 167.64)
 		)
 		(stroke
 			(width 0)
@@ -7051,7 +7091,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 63.5) (xy 48.26 63.5)
+			(xy 66.04 58.42) (xy 73.66 58.42)
 		)
 		(stroke
 			(width 0)
@@ -7061,7 +7101,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 86.36) (xy 111.76 88.9)
+			(xy 111.76 76.2) (xy 111.76 78.74)
 		)
 		(stroke
 			(width 0)
@@ -7071,7 +7111,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 27.94) (xy 137.16 30.48)
+			(xy 127 27.94) (xy 137.16 27.94)
 		)
 		(stroke
 			(width 0)
@@ -7081,7 +7121,7 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 99.06) (xy 332.74 99.06)
+			(xy 281.94 149.86) (xy 287.02 149.86)
 		)
 		(stroke
 			(width 0)
@@ -7091,7 +7131,7 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 99.06) (xy 274.32 101.6)
+			(xy 256.54 99.06) (xy 264.16 99.06)
 		)
 		(stroke
 			(width 0)
@@ -7101,7 +7141,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 53.34) (xy 111.76 55.88)
+			(xy 109.22 78.74) (xy 111.76 78.74)
 		)
 		(stroke
 			(width 0)
@@ -7111,7 +7151,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 104.14) (xy 200.66 106.68)
+			(xy 195.58 104.14) (xy 200.66 104.14)
 		)
 		(stroke
 			(width 0)
@@ -7121,7 +7161,7 @@
 	)
 	(wire
 		(pts
-			(xy 383.54 116.84) (xy 393.7 116.84)
+			(xy 370.84 116.84) (xy 383.54 116.84)
 		)
 		(stroke
 			(width 0)
@@ -7131,7 +7171,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 81.28) (xy 111.76 81.28)
+			(xy 109.22 71.12) (xy 111.76 71.12)
 		)
 		(stroke
 			(width 0)
@@ -7141,7 +7181,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 45.72) (xy 111.76 48.26)
+			(xy 111.76 35.56) (xy 111.76 38.1)
 		)
 		(stroke
 			(width 0)
@@ -7151,7 +7191,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 35.56) (xy 287.02 35.56)
+			(xy 220.98 58.42) (xy 233.68 58.42)
 		)
 		(stroke
 			(width 0)
@@ -7161,7 +7201,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 167.64) (xy 127 167.64)
+			(xy 58.42 167.64) (xy 60.96 167.64)
 		)
 		(stroke
 			(width 0)
@@ -7181,7 +7221,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 93.98) (xy 73.66 93.98)
+			(xy 40.64 78.74) (xy 73.66 78.74)
 		)
 		(stroke
 			(width 0)
@@ -7191,7 +7231,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 129.54) (xy 55.88 129.54)
+			(xy 40.64 119.38) (xy 55.88 119.38)
 		)
 		(stroke
 			(width 0)
@@ -7201,7 +7241,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 167.64) (xy 228.6 170.18)
+			(xy 177.8 167.64) (xy 177.8 170.18)
 		)
 		(stroke
 			(width 0)
@@ -7211,7 +7251,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 66.04) (xy 111.76 68.58)
+			(xy 111.76 55.88) (xy 111.76 58.42)
 		)
 		(stroke
 			(width 0)
@@ -7221,7 +7261,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 137.16) (xy 287.02 137.16)
+			(xy 264.16 132.08) (xy 281.94 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7231,7 +7271,7 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 96.52) (xy 332.74 99.06)
+			(xy 281.94 149.86) (xy 281.94 152.4)
 		)
 		(stroke
 			(width 0)
@@ -7241,7 +7281,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 48.26) (xy 241.3 48.26)
+			(xy 218.44 30.48) (xy 218.44 33.02)
 		)
 		(stroke
 			(width 0)
@@ -7251,7 +7291,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 114.3) (xy 287.02 114.3)
+			(xy 274.32 99.06) (xy 274.32 101.6)
 		)
 		(stroke
 			(width 0)
@@ -7261,7 +7301,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 99.06) (xy 264.16 99.06)
+			(xy 203.2 187.96) (xy 203.2 190.5)
 		)
 		(stroke
 			(width 0)
@@ -7271,7 +7311,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 30.48) (xy 274.32 30.48)
+			(xy 238.76 58.42) (xy 241.3 58.42)
 		)
 		(stroke
 			(width 0)
@@ -7281,7 +7321,7 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 101.6) (xy 342.9 104.14)
+			(xy 314.96 99.06) (xy 332.74 99.06)
 		)
 		(stroke
 			(width 0)
@@ -7291,7 +7331,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 129.54) (xy 287.02 129.54)
+			(xy 246.38 132.08) (xy 251.46 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7301,7 +7341,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 142.24) (xy 200.66 144.78)
+			(xy 195.58 144.78) (xy 200.66 144.78)
 		)
 		(stroke
 			(width 0)
@@ -7311,7 +7351,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 33.02) (xy 48.26 33.02)
+			(xy 66.04 33.02) (xy 73.66 33.02)
 		)
 		(stroke
 			(width 0)
@@ -7321,7 +7361,7 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 58.42) (xy 271.78 60.96)
+			(xy 266.7 55.88) (xy 271.78 55.88)
 		)
 		(stroke
 			(width 0)
@@ -7331,7 +7371,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 40.64) (xy 111.76 43.18)
+			(xy 111.76 30.48) (xy 111.76 33.02)
 		)
 		(stroke
 			(width 0)
@@ -7341,7 +7381,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 48.26) (xy 220.98 48.26)
+			(xy 238.76 30.48) (xy 238.76 33.02)
 		)
 		(stroke
 			(width 0)
@@ -7351,7 +7391,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 104.14) (xy 152.4 104.14)
+			(xy 111.76 83.82) (xy 111.76 86.36)
 		)
 		(stroke
 			(width 0)
@@ -7361,7 +7401,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 127) (xy 198.12 127)
+			(xy 195.58 121.92) (xy 198.12 121.92)
 		)
 		(stroke
 			(width 0)
@@ -7371,7 +7411,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 132.08) (xy 264.16 134.62)
+			(xy 256.54 132.08) (xy 264.16 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7381,7 +7421,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 40.64) (xy 111.76 40.64)
+			(xy 109.22 30.48) (xy 111.76 30.48)
 		)
 		(stroke
 			(width 0)
@@ -7391,7 +7431,7 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 27.94) (xy 127 27.94)
+			(xy 111.76 40.64) (xy 111.76 43.18)
 		)
 		(stroke
 			(width 0)
@@ -7399,105 +7439,15 @@
 		)
 		(uuid "ff4de61b-7526-5b7e-85d1-bf45da8aa5d5")
 	)
-	(label "USB_CC1"
-		(at 200.66 111.76 0)
+	(label "CLKA_P"
+		(at 266.7 30.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "133c6557-7baa-5893-a98e-996a61492f77")
-	)
-	(label "M2_PEDET"
-		(at 55.88 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19819a03-652c-572e-b147-4020ec4ba734")
-	)
-	(label "VDD_CLK"
-		(at 226.06 30.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2450f5a3-ea76-540e-9473-e86e4ca59b27")
-	)
-	(label "USB_CC2"
-		(at 200.66 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2cc178c3-eef1-504b-81c9-1c26a7918eb1")
-	)
-	(label "USB_DM"
-		(at 229.87 187.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "347a2bb4-cc0e-5a2e-9f4f-c024a27570d6")
-	)
-	(label "M2_REFCLK_P"
-		(at 55.88 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a20ab17-b47f-5881-a78b-1c2093f61c8b")
-	)
-	(label "USB_CC1"
-		(at 179.07 167.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3dab7f95-435f-5779-a0a4-30f86c6fa312")
-	)
-	(label "USB_CC1"
-		(at 229.87 167.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c24cb92-946c-54e3-abfa-007145f4dbf8")
-	)
-	(label "M2_CLKREQ#"
-		(at 55.88 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "633c8212-f594-5e52-b84d-c069efc58103")
-	)
-	(label "M2_PEWAKE#"
-		(at 55.88 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "729fb87b-e3a8-5006-8f9e-d073601ca790")
+		(uuid "0d240f47-41d0-5995-89f5-d4ed7e0710a0")
 	)
 	(label "USB_CC2"
 		(at 179.07 187.96 0)
@@ -7507,79 +7457,49 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7c70e0d2-dbd2-51dd-872d-f3c4a5b1a7aa")
-	)
-	(label "USB_DP"
-		(at 204.47 187.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7c8672e5-fc3d-5c23-916f-cc15c4eb9768")
-	)
-	(label "M2_REFCLK_P"
-		(at 297.18 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8dd0c06b-1c59-56b8-b4b6-5be7f8d10b28")
+		(uuid "0e5ae5ff-7869-56b6-9fcf-6abb0f235021")
 	)
 	(label "M2_PEDET"
-		(at 127 167.64 0)
+		(at 55.88 129.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "b34955b1-28ef-5e4c-8e7b-df86e002c959")
+		(uuid "18c93e3a-6046-5302-b697-62dcc7e34b78")
 	)
-	(label "M2_PERST#"
-		(at 45.72 114.3 0)
+	(label "USB_CC1"
+		(at 229.87 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "b6cd976a-2421-5764-bb6b-156065442997")
-	)
-	(label "USB_DP"
-		(at 276.86 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d6665cfa-d718-5167-9db2-54210b1d04fc")
-	)
-	(label "USB_DM"
-		(at 276.86 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e50eb2d3-98b6-50da-8029-172b2fb33c04")
+		(uuid "268ff384-702b-59dc-a6ae-db1808e16c61")
 	)
 	(label "USB_CC2"
-		(at 204.47 167.64 0)
+		(at 200.66 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "ebd6edda-3519-5dfb-ae01-4c35792a3778")
+		(uuid "2a12f07e-d456-5f8d-8ef6-01f79996296e")
 	)
-	(label "USB_DM"
+	(label "TXC3_N"
+		(at 66.04 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2baec64a-414e-5c91-b473-0e66bfd71790")
+	)
+	(label "USB_DN"
 		(at 200.66 124.46 0)
 		(effects
 			(font
@@ -7587,17 +7507,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ebee4227-55c8-5ef0-bfb0-6f88c6a2b0f1")
-	)
-	(label "M2_PERST#"
-		(at 27.94 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ed47d517-47ac-5d95-97b4-2ec402592ba6")
+		(uuid "3392c0ab-b132-5785-9865-e0fdb98d0942")
 	)
 	(label "M2_PEWAKE#"
 		(at 93.98 167.64 0)
@@ -7607,17 +7517,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f0726374-f948-52b9-b80e-b50f92106683")
-	)
-	(label "USB_DP"
-		(at 200.66 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f09cb931-b50b-5075-a596-65ea60a5cd05")
+		(uuid "362c878b-fc6d-5469-803b-802b56001c66")
 	)
 	(label "M2_REFCLK_N"
 		(at 297.18 45.72 0)
@@ -7627,7 +7527,107 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f7a6f77a-fee6-5ad0-a34d-dc34f590aee5")
+		(uuid "36c7c7b7-efeb-513a-b032-facdf47bbaf4")
+	)
+	(label "M2_PEDET"
+		(at 127 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4a4519ff-9277-52f5-8f11-62382f8616ea")
+	)
+	(label "M2_REFCLK_P"
+		(at 55.88 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c9f8970-bf6e-50ae-8736-e5f05a9d0c16")
+	)
+	(label "CLKB_N"
+		(at 266.7 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "50e2752f-cd70-58a0-8f68-577fac961e4e")
+	)
+	(label "USB_CC1"
+		(at 179.07 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "55507550-0ca2-5cb1-a344-e6682734cb63")
+	)
+	(label "M2_REFCLK_P"
+		(at 297.18 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "55f77a6c-928b-599e-af50-9a89f6a676eb")
+	)
+	(label "TXC2_P"
+		(at 66.04 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5aa961c7-7435-5a08-896c-870dcfc51977")
+	)
+	(label "USB_DP"
+		(at 200.66 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b67ed1c-bb1d-593a-9d96-38955e349e5d")
+	)
+	(label "M2_CLKREQ#"
+		(at 55.88 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5be71cd7-f099-56c1-8aef-208ceb47d21f")
+	)
+	(label "TXC1_P"
+		(at 66.04 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d0d6f99-8ab8-530e-bb93-228edff1e39b")
+	)
+	(label "TXC2_N"
+		(at 66.04 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6d61a392-8722-50e2-b60f-2756f1fbc014")
 	)
 	(label "M2_CLKREQ#"
 		(at 60.96 167.64 0)
@@ -7637,7 +7637,67 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ff380497-2a6c-5299-8345-a15bebe4b2a8")
+		(uuid "7eafa072-16c9-5013-86e4-5801bd9c3181")
+	)
+	(label "M2_PERST#"
+		(at 45.72 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "975a30c5-2404-5d23-8c58-7e33c7e8036f")
+	)
+	(label "USB_DN"
+		(at 276.86 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac0a847d-3353-5e9f-bd8b-04099b2098ba")
+	)
+	(label "USB_DP"
+		(at 276.86 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0ed1585-da1e-5b63-bf72-f36810618fbf")
+	)
+	(label "USB_CC1"
+		(at 200.66 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6f09508-9a3d-581a-bc6c-c1954177a044")
+	)
+	(label "M2_PEWAKE#"
+		(at 55.88 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bdb5fba9-0a4b-508f-a3b7-f6c3e14a5c47")
+	)
+	(label "VDD_CLK"
+		(at 226.06 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c539d30b-6542-5583-b6b2-bb96afef40f2")
 	)
 	(label "M2_REFCLK_N"
 		(at 55.88 106.68 0)
@@ -7647,95 +7707,107 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ffa7b2a8-c08b-5e33-be4c-32f582a35880")
+		(uuid "ce5c94f7-d0c2-5a31-8423-e0fa5c817db1")
 	)
-	(hierarchical_label "PCIE_TX1_P"
-		(shape input)
-		(at 40.64 38.1 180)
+	(label "USB_DN"
+		(at 229.87 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "31fa807d-d864-5628-a00d-ae9ae085a874")
+		(uuid "d6c5833b-6f95-5dba-8510-1af300f40e2a")
 	)
-	(hierarchical_label "PCIE_RX2_N"
-		(shape output)
-		(at 40.64 88.9 180)
+	(label "TXC0_N"
+		(at 66.04 33.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "567f4b6a-336b-552b-b704-4a967c2ac927")
+		(uuid "d739dd0a-016c-5b93-abbf-7e64411cdc50")
 	)
-	(hierarchical_label "PCIE_TX0_N"
-		(shape input)
-		(at 40.64 33.02 180)
+	(label "USB_DP"
+		(at 204.47 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "62a36354-9b2a-54a5-bdb5-0c402d30dda2")
+		(uuid "e1dda2f9-98fd-5d0e-8e87-5ebdbc4a28d2")
 	)
-	(hierarchical_label "UART0_RXD"
-		(shape output)
-		(at 375.92 99.06 0)
+	(label "TXC0_P"
+		(at 66.04 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "67fa2c06-6a69-53a9-92d1-3a8127591f11")
+		(uuid "ee185a77-d248-5b97-8d87-d9df1cef5957")
 	)
-	(hierarchical_label "PCIE_RX2_P"
-		(shape output)
-		(at 40.64 86.36 180)
+	(label "USB_CC2"
+		(at 204.47 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "6ee99555-0b6b-5f06-906c-8a2e66ce9d75")
+		(uuid "f0641ea5-ffec-5850-a2c7-b37484a0b747")
 	)
-	(hierarchical_label "UART0_TXD"
-		(shape input)
-		(at 375.92 109.22 0)
+	(label "CLKB_P"
+		(at 266.7 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "7297c346-1de3-530e-bf33-151e27199e73")
+		(uuid "f3bbbda3-865f-5544-8ebc-f40ae7ab9893")
 	)
-	(hierarchical_label "PCIE_RX3_N"
-		(shape output)
-		(at 40.64 96.52 180)
+	(label "TXC3_P"
+		(at 66.04 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "79531954-38d4-53e3-96aa-f2d72868bc9c")
+		(uuid "f7029934-42a1-51a6-9154-fc83dd17e0b1")
 	)
-	(hierarchical_label "PCIE_TX3_N"
-		(shape input)
-		(at 40.64 63.5 180)
+	(label "TXC1_N"
+		(at 66.04 43.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "8027a08c-5d19-50a6-9c7d-193a4c8fb216")
+		(uuid "fa076667-8764-5658-9c7f-949d98f64702")
+	)
+	(label "M2_PERST#"
+		(at 27.94 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb0f5751-fb30-54f7-9d03-a4f185d95c85")
+	)
+	(label "CLKA_N"
+		(at 266.7 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fff798d0-c2ac-5003-8e0f-f608065ba178")
 	)
 	(hierarchical_label "REFCLK_FPGA_N"
 		(shape output)
@@ -7746,95 +7818,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8cf15ddc-cfb2-5adf-9fe4-149cfef54374")
-	)
-	(hierarchical_label "PCIE_TX0_P"
-		(shape input)
-		(at 40.64 27.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "987e940c-5d6c-5365-8b10-a35ac7e7f9e4")
-	)
-	(hierarchical_label "M2_PERST#"
-		(shape input)
-		(at 40.64 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9fd9c260-70af-58f0-b6dd-e9e418a0a391")
-	)
-	(hierarchical_label "M2_PEWAKE#"
-		(shape output)
-		(at 40.64 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a51715ef-fee8-5de5-a7e1-cfa556486321")
-	)
-	(hierarchical_label "PCIE_TX2_P"
-		(shape input)
-		(at 40.64 48.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a572228c-932e-5582-86a0-413b9213c8dd")
-	)
-	(hierarchical_label "PCIE_RX1_N"
-		(shape output)
-		(at 40.64 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a6f96b81-f56a-5830-928e-422594b534f2")
-	)
-	(hierarchical_label "M2_CLKREQ#"
-		(shape output)
-		(at 40.64 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a99d0ba5-8b44-52ee-99d8-983cd74a5eb1")
-	)
-	(hierarchical_label "PCIE_RX0_N"
-		(shape output)
-		(at 40.64 73.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "aa782996-2287-54b0-a721-9d86546d67f0")
-	)
-	(hierarchical_label "PCIE_TX3_P"
-		(shape input)
-		(at 40.64 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bdf64838-5e75-5560-8fee-fec701f39b9c")
+		(uuid "15df872d-d334-5bcd-914e-122acb26230c")
 	)
 	(hierarchical_label "PCIE_TX1_N"
 		(shape input)
@@ -7845,51 +7829,18 @@
 			)
 			(justify right)
 		)
-		(uuid "c1152496-2ed5-5e9e-9834-d499d34b3ed3")
+		(uuid "2036e221-b791-50fb-a5ea-ffa0c7640c96")
 	)
-	(hierarchical_label "PCIE_TX2_N"
-		(shape input)
-		(at 40.64 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d2e6980f-e8ac-5647-971d-68080cc7ba73")
-	)
-	(hierarchical_label "PCIE_RX1_P"
+	(hierarchical_label "PCIE_RX2_N"
 		(shape output)
-		(at 40.64 78.74 180)
+		(at 40.64 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "dbf9a699-0629-584b-ae8d-f048fe7c6ddd")
-	)
-	(hierarchical_label "M2_PEDET"
-		(shape output)
-		(at 40.64 129.54 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f134a791-b102-5a2b-a73c-97f293e30af4")
-	)
-	(hierarchical_label "PCIE_RX3_P"
-		(shape output)
-		(at 40.64 93.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f6c00067-abce-5f07-967d-4feccbd201c9")
+		(uuid "38bc1855-9d12-5f14-9d61-0a75dfd4659d")
 	)
 	(hierarchical_label "REFCLK_FPGA_P"
 		(shape output)
@@ -7900,7 +7851,18 @@
 			)
 			(justify left)
 		)
-		(uuid "f79307a5-3758-564b-bfe0-beadc7ba94f8")
+		(uuid "532ecf7c-0a7e-58a3-b2d3-becd0744e4ff")
+	)
+	(hierarchical_label "PCIE_TX2_N"
+		(shape input)
+		(at 40.64 53.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "54cd3f2b-501f-554a-8484-d4d04f74e8f1")
 	)
 	(hierarchical_label "PCIE_RX0_P"
 		(shape output)
@@ -7911,83 +7873,205 @@
 			)
 			(justify right)
 		)
-		(uuid "f905467c-3bde-5285-bd65-c9898d60308c")
+		(uuid "5a420754-d8d0-5c3c-a3c0-0b084f9912a6")
 	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 132.08 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0167b3c0-9467-5da2-8afb-347d8f555662")
-		(property "Reference" "#PWR0510"
-			(at 132.08 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(hierarchical_label "PCIE_TX0_N"
+		(shape input)
+		(at 40.64 33.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "GND"
-			(at 132.08 140.589 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "5e47c53b-55aa-5070-9579-2f0b570f7351")
+	)
+	(hierarchical_label "UART0_TXD"
+		(shape input)
+		(at 375.92 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Footprint" ""
-			(at 132.08 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "5f8b4540-0808-57f9-bf08-10b481df4899")
+	)
+	(hierarchical_label "M2_PEDET"
+		(shape output)
+		(at 40.64 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Datasheet" ""
-			(at 132.08 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "648c5d14-10b3-5f93-afb8-9fa7f4a6df31")
+	)
+	(hierarchical_label "PCIE_RX3_P"
+		(shape output)
+		(at 40.64 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Description" ""
-			(at 132.08 137.16 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "666ef18c-d349-541c-9cc3-5e167277a4f6")
+	)
+	(hierarchical_label "M2_CLKREQ#"
+		(shape output)
+		(at 40.64 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(pin "1"
-			(uuid "81fe44cb-7add-5a41-bd21-688aeceec177")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0510")
-					(unit 1)
-				)
+		(uuid "72b0559f-ae9b-5c1b-bee1-9ab5fdd3a328")
+	)
+	(hierarchical_label "M2_PEWAKE#"
+		(shape output)
+		(at 40.64 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
+		(uuid "8c142534-5471-5d6c-9b17-c585aaf86318")
+	)
+	(hierarchical_label "PCIE_RX2_P"
+		(shape output)
+		(at 40.64 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a6b8c85e-e87a-554c-a1cc-2fd2f2b11a82")
+	)
+	(hierarchical_label "PCIE_TX2_P"
+		(shape input)
+		(at 40.64 48.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a8607515-21cf-5d8c-b9ff-a6316fa8bb09")
+	)
+	(hierarchical_label "PCIE_TX3_P"
+		(shape input)
+		(at 40.64 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "af529aea-2da9-5c60-801d-307ab60f63e7")
+	)
+	(hierarchical_label "PCIE_TX1_P"
+		(shape input)
+		(at 40.64 38.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b1f03a14-7835-5e39-a9e9-982c60b0e00f")
+	)
+	(hierarchical_label "PCIE_RX3_N"
+		(shape output)
+		(at 40.64 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b2b57feb-a07d-521a-8ea7-68b65aa96b32")
+	)
+	(hierarchical_label "PCIE_RX1_P"
+		(shape output)
+		(at 40.64 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b3ab4165-1e55-5541-9aae-40ab78904670")
+	)
+	(hierarchical_label "M2_PERST#"
+		(shape input)
+		(at 40.64 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cb24736a-6ec3-5e78-9234-e96aef2501c3")
+	)
+	(hierarchical_label "PCIE_RX0_N"
+		(shape output)
+		(at 40.64 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "dc18ba6a-34e3-5677-9373-bb0d308bba1f")
+	)
+	(hierarchical_label "UART0_RXD"
+		(shape output)
+		(at 375.92 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f5da8a40-a4bc-5d29-bede-6f99f717752a")
+	)
+	(hierarchical_label "PCIE_TX0_P"
+		(shape input)
+		(at 40.64 27.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f83d23be-9956-57a6-af33-1808a42c382e")
+	)
+	(hierarchical_label "PCIE_RX1_N"
+		(shape output)
+		(at 40.64 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f98dadfd-0f7b-5483-828a-56e14c965c0e")
+	)
+	(hierarchical_label "PCIE_TX3_N"
+		(shape input)
+		(at 40.64 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fb63b155-6a06-5403-8bd5-752792d75e78")
 	)
 	(symbol
 		(lib_id "polarsocket:R")
@@ -8104,6 +8188,310 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
+		(at 177.8 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "047bd2e0-2629-5b1a-943b-ee2970ea1ed7")
+		(property "Reference" "#PWR0525"
+			(at 177.8 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 178.689 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7cbb4d3c-ea96-5125-b0db-a99cfbc8e2fd")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0525")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 274.32 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "05821e35-f855-504c-b418-542589f54cd5")
+		(property "Reference" "#PWR0533"
+			(at 274.32 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 274.32 110.109 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 274.32 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 274.32 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 274.32 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "59437a8f-a6ff-59a5-a79a-803c75dfe1cc")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0533")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:+3V3_SSD")
+		(at 152.4 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "05f2de49-0f89-59f0-8866-7135cda0ed83")
+		(property "Reference" "#PWR0507"
+			(at 152.4 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3_SSD"
+			(at 152.4 100.838 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a835ac8e-79c6-59f4-a458-ac3cb4a2f7a4")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0507")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 157.48 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ab73267-19eb-5298-8c38-23dd2766589c")
+		(property "Reference" "#PWR0505"
+			(at 157.48 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.48 38.989 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ab5c2a4f-5688-5778-86a0-780272689374")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0505")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
 		(at 147.32 116.84 0)
 		(unit 1)
 		(body_style 1)
@@ -8112,7 +8500,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0494c800-be94-54d7-84cb-16909ba770a7")
+		(uuid "0be4fff5-da90-50ae-ac4d-5975d94c7d5f")
 		(property "Reference" "#PWR0508"
 			(at 147.32 116.84 0)
 			(hide yes)
@@ -8167,123 +8555,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "752ee76b-2a95-51de-ad9b-9e0f9c01a2ca")
+			(uuid "15e8714b-0528-5513-9051-8480ea12a5a4")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "#PWR0508")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:R")
-		(at 66.04 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "10963345-214c-5e55-8c8e-709274d90670")
-		(property "Reference" "R107"
-			(at 66.04 109.728 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 66.04 111.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 66.04 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 66.04 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0402FR-071KL"
-			(at 66.04 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "Calculation: (3.3 V - 2.0 V - 0.3 V) / 1k = 1 mA into the protection diode of the SSD"
-			(at 66.04 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Deviation" "Added compared to BVF: the SSD rail can be lowered to 2.0 V while PERST# is driven with 3.3 V"
-			(at 66.04 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ac7c90f9-6a88-5ea1-8490-98adf2d99373")
-		)
-		(pin "2"
-			(uuid "ee2c33a5-3b60-5fcd-bc98-418672223101")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "R107")
 					(unit 1)
 				)
 			)
@@ -8397,82 +8674,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "R38")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3")
-		(at 393.7 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "128fc1af-80a2-572f-99f6-f29e19ae5b83")
-		(property "Reference" "#PWR0544"
-			(at 393.7 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 393.7 113.538 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 393.7 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 393.7 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 393.7 116.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eb09f9ea-4916-5144-a8b6-f1bb0b491003")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0544")
 					(unit 1)
 				)
 			)
@@ -8692,6 +8893,82 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:GND")
+		(at 256.54 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "164e18fc-e467-5e59-a694-ade62684543b")
+		(property "Reference" "#PWR0534"
+			(at 256.54 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 256.54 125.349 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 256.54 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 256.54 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 256.54 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c288c65-1cc3-5531-8247-04e01a758501")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0534")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:TVS_bi")
 		(at 218.44 104.14 0)
 		(unit 1)
@@ -8795,7 +9072,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 228.6 53.34 0)
+		(at 203.2 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8803,9 +9080,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1cd6ab98-5966-549d-9ca0-475b99b16c14")
-		(property "Reference" "#PWR0519"
-			(at 228.6 53.34 0)
+		(uuid "1ceca264-d5ef-52f1-ab85-3bb5802a2ed1")
+		(property "Reference" "#PWR0518"
+			(at 203.2 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8816,7 +9093,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 228.6 56.769 0)
+			(at 203.2 59.309 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8826,7 +9103,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 228.6 53.34 0)
+			(at 203.2 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8837,7 +9114,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 53.34 0)
+			(at 203.2 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8848,7 +9125,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 228.6 53.34 0)
+			(at 203.2 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8858,12 +9135,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1d36252-945c-57d8-8c8b-aa350f876a20")
+			(uuid "32a25af5-ded9-597a-ad4d-068d3113a3e7")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0519")
+					(reference "#PWR0518")
 					(unit 1)
 				)
 			)
@@ -8871,7 +9148,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 228.6 175.26 0)
+		(at 228.6 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8879,9 +9156,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "280d8e35-aa42-54f9-97a3-39841d7249f9")
-		(property "Reference" "#PWR0527"
-			(at 228.6 175.26 0)
+		(uuid "1e4c4d95-56d9-5a05-bf25-027c046f589a")
+		(property "Reference" "#PWR0530"
+			(at 228.6 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8892,7 +9169,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 228.6 178.689 0)
+			(at 228.6 199.009 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8902,7 +9179,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 228.6 175.26 0)
+			(at 228.6 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8913,7 +9190,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 175.26 0)
+			(at 228.6 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8924,7 +9201,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 228.6 175.26 0)
+			(at 228.6 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8934,12 +9211,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b0976c5-888d-5782-a68a-9b48330915de")
+			(uuid "65e43d7c-095a-53c2-a9c8-a7f8b58b11a6")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0527")
+					(reference "#PWR0530")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:USB_VBUS")
+		(at 246.38 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2461623c-f650-53a6-8e1c-f52d95bf8012")
+		(property "Reference" "#PWR0537"
+			(at 246.38 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_VBUS"
+			(at 246.38 128.778 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a0b81dc9-d066-5279-a2a9-a2ebe0683635")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0537")
 					(unit 1)
 				)
 			)
@@ -8947,7 +9300,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 127 35.56 0)
+		(at 228.6 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8955,9 +9308,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "286e3931-a62f-53cc-9af3-1d4dbbc500a9")
-		(property "Reference" "#PWR0502"
-			(at 127 35.56 0)
+		(uuid "2897c078-44f0-52b7-ab14-eef858cbf827")
+		(property "Reference" "#PWR0517"
+			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8968,7 +9321,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 127 38.989 0)
+			(at 228.6 41.529 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8978,7 +9331,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 35.56 0)
+			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8989,7 +9342,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 35.56 0)
+			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9000,7 +9353,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 35.56 0)
+			(at 228.6 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9010,12 +9363,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3fec2dc1-bdcd-5d75-a28c-2a8512c3ecc9")
+			(uuid "a89a8ff8-a92f-5d82-93a9-d855103f5317")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0502")
+					(reference "#PWR0517")
 					(unit 1)
 				)
 			)
@@ -9129,234 +9482,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "C71")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3")
-		(at 332.74 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "299e1606-7aa2-5159-98cc-299e7bf41f6e")
-		(property "Reference" "#PWR0540"
-			(at 332.74 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 332.74 88.138 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 332.74 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 332.74 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 332.74 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "17f86115-2ee1-54aa-b4db-974dd375ae9b")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0540")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3_SSD")
-		(at 91.44 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2a48754a-6f8c-5c38-9f3c-d9fb8fc06bca")
-		(property "Reference" "#PWR0513"
-			(at 91.44 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3_SSD"
-			(at 91.44 156.718 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 91.44 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1e9bb0c4-3d3d-5693-88bb-85c6028eb306")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0513")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 210.82 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2c955f4c-81a2-51b9-95f1-cd01623715ac")
-		(property "Reference" "#PWR0520"
-			(at 210.82 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 210.82 69.469 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 210.82 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 210.82 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dab74eca-affc-5903-87fd-8960d617e426")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0520")
 					(unit 1)
 				)
 			)
@@ -9679,7 +9804,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 25.4 165.1 0)
+		(at 147.32 35.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9687,9 +9812,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "363d8c0e-0d39-59ea-a6c2-1d7d454da2b0")
-		(property "Reference" "#PWR0511"
-			(at 25.4 165.1 0)
+		(uuid "35d3842e-3565-548f-9e57-70f08748f7e3")
+		(property "Reference" "#PWR0504"
+			(at 147.32 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9700,7 +9825,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 25.4 168.529 0)
+			(at 147.32 38.989 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9710,7 +9835,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 25.4 165.1 0)
+			(at 147.32 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9721,7 +9846,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 165.1 0)
+			(at 147.32 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9732,7 +9857,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 25.4 165.1 0)
+			(at 147.32 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9742,88 +9867,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "367bcb3b-877e-5a41-98d1-c862017518e4")
+			(uuid "9b3bd117-021e-566c-8489-29896f60379f")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0511")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 203.2 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "364c184b-99a6-5bc2-a226-1b52f21454ef")
-		(property "Reference" "#PWR0529"
-			(at 203.2 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 203.2 199.009 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 203.2 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 203.2 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 203.2 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bba2cafc-6d0c-5190-9bb5-70e1f7226598")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0529")
+					(reference "#PWR0504")
 					(unit 1)
 				)
 			)
@@ -9924,82 +9973,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "R41")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3_SSD")
-		(at 58.42 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "39a816a1-f3c4-5a28-908f-2e5622dc1eca")
-		(property "Reference" "#PWR0512"
-			(at 58.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3_SSD"
-			(at 58.42 156.718 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 58.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "44282240-d67e-50e8-b0b6-bd9162ced0be")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0512")
 					(unit 1)
 				)
 			)
@@ -10232,6 +10205,82 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:+3V3_SSD")
+		(at 58.42 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "427740bb-ebf6-5226-b787-d3237b11133c")
+		(property "Reference" "#PWR0512"
+			(at 58.42 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3_SSD"
+			(at 58.42 156.718 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 58.42 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dc83164b-42ba-555f-a13b-48e247e9eef4")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0512")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:R")
 		(at 254 132.08 90)
 		(unit 1)
@@ -10326,6 +10375,269 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "R48")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:+3V3")
+		(at 193.04 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d916014-52dc-555b-a277-cc81ed142fa4")
+		(property "Reference" "#PWR0515"
+			(at 193.04 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 193.04 27.178 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 193.04 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 193.04 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3db7c57b-5c62-5d68-bcf4-535bd9f21aa1")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0515")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:R")
+		(at 66.04 114.3 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4f16dfde-a553-58c3-b48d-84eec485f155")
+		(property "Reference" "R107"
+			(at 66.04 109.728 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 66.04 111.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 66.04 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-071KL"
+			(at 66.04 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "Calculation: (3.3 V - 2.0 V - 0.3 V) / 1k = 1 mA into the protection diode of the SSD"
+			(at 66.04 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Deviation" "Added compared to BVF: the SSD rail can be lowered to 2.0 V while PERST# is driven with 3.3 V"
+			(at 66.04 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2eadd2e6-be47-5039-bd4a-bc51d3c9ab71")
+		)
+		(pin "2"
+			(uuid "346189f9-1fb1-576f-8b0b-3f8e96d3df76")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "R107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:+3V3_SSD")
+		(at 119.38 27.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "583c4bf2-272e-5570-9f8f-0a4373737fbf")
+		(property "Reference" "#PWR0501"
+			(at 119.38 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3_SSD"
+			(at 119.38 24.638 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2607d5ef-f6c7-5035-85a7-3e8858931540")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0501")
 					(unit 1)
 				)
 			)
@@ -10439,6 +10751,82 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "C68")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 264.16 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5a2575da-4a3b-5e62-9dca-18e93683061e")
+		(property "Reference" "#PWR0538"
+			(at 264.16 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 264.16 143.129 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 264.16 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "da6bfa6d-34e1-538c-873e-e34bd647573e")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0538")
 					(unit 1)
 				)
 			)
@@ -10662,8 +11050,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:USB_VBUS")
-		(at 246.38 132.08 0)
+		(lib_id "polarsocket:GND")
+		(at 228.6 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10671,9 +11059,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5d975ac7-6f3c-5a8a-937f-55e44105575d")
-		(property "Reference" "#PWR0537"
-			(at 246.38 132.08 0)
+		(uuid "645735fc-a6ef-54a2-9492-2475e593b745")
+		(property "Reference" "#PWR0527"
+			(at 228.6 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10683,8 +11071,8 @@
 				)
 			)
 		)
-		(property "Value" "USB_VBUS"
-			(at 246.38 128.778 0)
+		(property "Value" "GND"
+			(at 228.6 178.689 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10694,7 +11082,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 246.38 132.08 0)
+			(at 228.6 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10705,7 +11093,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 246.38 132.08 0)
+			(at 228.6 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10716,7 +11104,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 246.38 132.08 0)
+			(at 228.6 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10726,88 +11114,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "29cd0d8f-a106-5978-b913-947a5e076555")
+			(uuid "82c96330-a171-50c5-a206-53cc7d389b19")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0537")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3")
-		(at 193.04 30.48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "62dfb913-5a5d-545d-a5b1-1e2d04b504a9")
-		(property "Reference" "#PWR0515"
-			(at 193.04 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 193.04 27.178 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 193.04 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 193.04 30.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "274a63a6-1df3-5bc9-8545-8f4ec92323be")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0515")
+					(reference "#PWR0527")
 					(unit 1)
 				)
 			)
@@ -10919,82 +11231,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "C61")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 266.7 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "654bdabc-1ba2-5df3-8795-dc69b53e19f0")
-		(property "Reference" "#PWR0535"
-			(at 266.7 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 266.7 125.349 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 266.7 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 266.7 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 266.7 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "14d21e3d-6723-5f30-90b5-e195e7d59206")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0535")
 					(unit 1)
 				)
 			)
@@ -11184,6 +11420,82 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:USB_3V3")
+		(at 281.94 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66c67e8a-7c6a-548d-9a84-51efcc8913e5")
+		(property "Reference" "#PWR0536"
+			(at 281.94 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_3V3"
+			(at 281.94 110.998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "272fe4ca-75e2-56af-96dc-5b58bb3f211e")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0536")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:SN74LVC2G241DCU")
 		(at 347.98 96.52 0)
 		(unit 1)
@@ -11304,8 +11616,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 228.6 38.1 0)
+		(lib_id "polarsocket:+3V3_SSD")
+		(at 91.44 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11313,9 +11625,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6bdc3af3-1af5-5398-8f8d-9b51e32d8374")
-		(property "Reference" "#PWR0517"
-			(at 228.6 38.1 0)
+		(uuid "68a0f0e5-7b17-5b4f-9bd1-5f20674323b1")
+		(property "Reference" "#PWR0513"
+			(at 91.44 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11325,8 +11637,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 228.6 41.529 0)
+		(property "Value" "+3V3_SSD"
+			(at 91.44 156.718 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11336,7 +11648,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 228.6 38.1 0)
+			(at 91.44 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11347,7 +11659,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 38.1 0)
+			(at 91.44 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11358,7 +11670,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 228.6 38.1 0)
+			(at 91.44 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11368,12 +11680,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "0610897d-7cc3-55ca-8956-43b3bdd02092")
+			(uuid "d113f237-21e9-50cd-95fb-885569ada222")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0517")
+					(reference "#PWR0513")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 177.8 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6cb17903-0e29-53ba-8a56-3b5893ce2dea")
+		(property "Reference" "#PWR0528"
+			(at 177.8 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 199.009 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0467fcf4-3955-5013-a62f-2464651c7c86")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0528")
 					(unit 1)
 				)
 			)
@@ -11500,7 +11888,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Mounting_Wuerth:Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11532,7 +11920,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (to match 4.0 mm stack height)"
+		(property "MPN" "9774025243R"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11543,7 +11931,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 12 MH4, tied to GND"
+		(property "Source" "Wuerth WA-SMSI M2, 2.5 mm: module underside sits 1.35 + 1.10 = 2.45 mm above the board (Attend 123A-40M00 sheet 1)"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11599,7 +11987,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 			(at 177.8 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -11631,7 +12019,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (USB-C, 16 contacts, USB 2.0)"
+		(property "MPN" "TYPE-C-31-M-12"
 			(at 177.8 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -11642,7 +12030,7 @@
 				)
 			)
 		)
-		(property "Source" "Pins as BVF sheet 10 J5"
+		(property "Source" "Korean Hroparts TYPE-C-31-M-12, LCSC C165948; pins as BVF sheet 10 J5"
 			(at 177.8 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -11708,82 +12096,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 342.9 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "72f43e83-2a1c-5135-a1d6-7325651fd9f8")
-		(property "Reference" "#PWR0542"
-			(at 342.9 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 342.9 122.809 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 342.9 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 342.9 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 342.9 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6e125f36-97a4-527f-ba81-17e9497f7f1a")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0542")
 					(unit 1)
 				)
 			)
@@ -11893,7 +12205,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:PWR_FLAG")
-		(at 210.82 33.02 180)
+		(at 208.28 104.14 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11901,9 +12213,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "76ddcd0e-10d6-5d6b-bd5c-75563e7b16a7")
-		(property "Reference" "#FLG0501"
-			(at 210.82 33.02 0)
+		(uuid "74e9764f-9b0c-51d7-88a7-192f145e4d87")
+		(property "Reference" "#FLG0502"
+			(at 208.28 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11914,7 +12226,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 210.82 36.322 0)
+			(at 208.28 107.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11924,7 +12236,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 210.82 33.02 0)
+			(at 208.28 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11935,7 +12247,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 210.82 33.02 0)
+			(at 208.28 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11946,7 +12258,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 210.82 33.02 0)
+			(at 208.28 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11956,164 +12268,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "71b46673-621b-5c31-8901-bf46c73a0a1c")
+			(uuid "a8fe97fd-b4b2-5156-961f-88e87ead9e51")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#FLG0501")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 264.16 106.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "777ee9db-5833-5eee-a9af-ad099fa3bb4e")
-		(property "Reference" "#PWR0532"
-			(at 264.16 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 264.16 110.109 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 264.16 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9082c8b8-9376-5d97-b40c-c4dd9227a182")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0532")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 111.76 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "787b1d22-8f18-5c08-8d81-f73280ffc108")
-		(property "Reference" "#PWR0506"
-			(at 111.76 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 111.76 92.329 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dff6d902-b4fb-5f39-b100-e1f73e358fc0")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0506")
+					(reference "#FLG0502")
 					(unit 1)
 				)
 			)
@@ -12321,82 +12481,6 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 218.44 106.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7d7caa76-3b69-5773-a013-b2188435310a")
-		(property "Reference" "#PWR0523"
-			(at 218.44 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 218.44 110.109 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 218.44 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 218.44 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 218.44 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fbf22c7e-a07f-5c58-9c1d-3509fd5e79ca")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0523")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "polarsocket:C")
 		(at 63.5 58.42 90)
 		(unit 1)
@@ -12508,160 +12592,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:USB_3V3")
-		(at 281.94 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "858335f7-0be8-5a65-8bb5-f1c62961e573")
-		(property "Reference" "#PWR0536"
-			(at 281.94 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB_3V3"
-			(at 281.94 110.998 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 281.94 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 281.94 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 281.94 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ba81da12-2cfe-5f77-8222-64462458a2c5")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0536")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:PWR_FLAG")
-		(at 208.28 104.14 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "86f5cd37-0d83-51cc-a631-7973595bec2b")
-		(property "Reference" "#FLG0502"
-			(at 208.28 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 208.28 107.442 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4a7908ac-a9d3-50e9-a857-59282d3f04ee")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#FLG0502")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "polarsocket:GND")
-		(at 177.8 175.26 0)
+		(at 200.66 152.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12669,9 +12601,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "875aa7fd-fabf-53d2-a0ea-cfb75d5bcd55")
-		(property "Reference" "#PWR0525"
-			(at 177.8 175.26 0)
+		(uuid "88998ab8-f3eb-5659-a0b3-102b8c1246e4")
+		(property "Reference" "#PWR0524"
+			(at 200.66 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12682,7 +12614,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 177.8 178.689 0)
+			(at 200.66 155.829 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12692,7 +12624,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 177.8 175.26 0)
+			(at 200.66 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12703,7 +12635,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 175.26 0)
+			(at 200.66 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12714,7 +12646,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 177.8 175.26 0)
+			(at 200.66 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12724,12 +12656,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2048cf9b-a28e-570a-897e-823aa76b132a")
+			(uuid "2648d2ef-5a25-5729-9306-c4eac77bbb58")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0525")
+					(reference "#PWR0524")
 					(unit 1)
 				)
 			)
@@ -12768,7 +12700,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "polarsocket:M.2_KeyM_Attend_123A-40M00"
 			(at 76.2 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -13045,7 +12977,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 203.2 175.26 0)
+		(at 228.6 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13053,9 +12985,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8c1dc551-149a-5c7d-b491-974412997a74")
-		(property "Reference" "#PWR0526"
-			(at 203.2 175.26 0)
+		(uuid "8c02be36-b078-5ff5-b286-2d6a931d6026")
+		(property "Reference" "#PWR0519"
+			(at 228.6 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13066,7 +12998,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 203.2 178.689 0)
+			(at 228.6 56.769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13076,7 +13008,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 203.2 175.26 0)
+			(at 228.6 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13087,7 +13019,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 175.26 0)
+			(at 228.6 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13098,7 +13030,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 175.26 0)
+			(at 228.6 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13108,12 +13040,164 @@
 			)
 		)
 		(pin "1"
-			(uuid "a34656d1-e5bf-595e-9a2e-bb53a3ef2edf")
+			(uuid "ebfacb30-8b07-5e01-8509-a2b03cc0d61c")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0526")
+					(reference "#PWR0519")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 210.82 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d977d15-c8af-56f1-bdab-7220c4e2dc73")
+		(property "Reference" "#PWR0520"
+			(at 210.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 69.469 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 210.82 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b76d1db-fae5-52ae-8618-bd1543474b2f")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0520")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 383.54 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8dcebb92-a860-5343-8cad-a1e15e0aac99")
+		(property "Reference" "#PWR0543"
+			(at 383.54 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 383.54 127.889 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 383.54 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 383.54 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 383.54 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "be049abc-0e06-5f33-80c3-ba5054a92c42")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0543")
 					(unit 1)
 				)
 			)
@@ -13225,6 +13309,82 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "C63")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:+3V3")
+		(at 124.46 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9435db7c-d284-5ffb-aeb8-e611aafcfb30")
+		(property "Reference" "#PWR0514"
+			(at 124.46 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 124.46 156.718 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e9fad87c-a543-5c6f-aebb-85ca7a0afa38")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0514")
 					(unit 1)
 				)
 			)
@@ -13344,6 +13504,82 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:USB_VBUS")
+		(at 208.28 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "96908b30-0191-585b-8e39-e43bfb6413b0")
+		(property "Reference" "#PWR0522"
+			(at 208.28 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_VBUS"
+			(at 208.28 95.758 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 208.28 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 208.28 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9895fbfe-807a-5c68-b1cf-74bc89f657b4")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0522")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:Osc_32k")
 		(at 127 101.6 0)
 		(unit 1)
@@ -13376,7 +13612,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm"
 			(at 127 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13575,7 +13811,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 271.78 60.96 0)
+		(at 137.16 35.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13583,9 +13819,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9fb9383f-220c-5677-a350-5f43c27dafbb")
-		(property "Reference" "#PWR0521"
-			(at 271.78 60.96 0)
+		(uuid "9d7443ee-ef90-5a23-b23b-fcbe4434fd5e")
+		(property "Reference" "#PWR0503"
+			(at 137.16 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13596,7 +13832,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 271.78 64.389 0)
+			(at 137.16 38.989 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13606,7 +13842,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 271.78 60.96 0)
+			(at 137.16 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13617,7 +13853,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 60.96 0)
+			(at 137.16 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13628,7 +13864,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 60.96 0)
+			(at 137.16 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13638,88 +13874,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8520403d-dac3-5ed1-8de8-c3b0507aba1a")
+			(uuid "58f746c5-6157-575f-ba24-e1f0c5340ca9")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0521")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3_SSD")
-		(at 152.4 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a2de844a-9022-5cef-86ac-4f655b757b89")
-		(property "Reference" "#PWR0507"
-			(at 152.4 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3_SSD"
-			(at 152.4 100.838 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc69e418-fdc7-5e5e-8b7b-86b643e13c02")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0507")
+					(reference "#PWR0503")
 					(unit 1)
 				)
 			)
@@ -13727,7 +13887,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 342.9 104.14 0)
+		(at 111.76 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13735,9 +13895,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a3cbdf16-22f0-5beb-b1be-b6a468b3ac6e")
-		(property "Reference" "#PWR0541"
-			(at 342.9 104.14 0)
+		(uuid "a062c1db-20c4-5344-ba16-40f3b71769eb")
+		(property "Reference" "#PWR0506"
+			(at 111.76 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13748,7 +13908,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 342.9 107.569 0)
+			(at 111.76 92.329 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13758,7 +13918,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 342.9 104.14 0)
+			(at 111.76 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13769,7 +13929,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 342.9 104.14 0)
+			(at 111.76 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13780,7 +13940,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 342.9 104.14 0)
+			(at 111.76 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13790,12 +13950,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c2dd04c-1adc-5b9e-937f-82972d2d4d09")
+			(uuid "0a28e1d5-0588-5695-b844-4565693a3be4")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0541")
+					(reference "#PWR0506")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 342.9 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a27f99bc-e1f3-5120-b3be-e130a9868841")
+		(property "Reference" "#PWR0542"
+			(at 342.9 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 342.9 122.809 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 342.9 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 342.9 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 342.9 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "19892f24-8f60-50ee-8755-db17dbe6e46f")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0542")
 					(unit 1)
 				)
 			)
@@ -13904,8 +14140,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 256.54 121.92 0)
+		(lib_id "polarsocket:+3V3")
+		(at 332.74 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13913,9 +14149,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a60c067c-a652-537a-b028-8720b565b499")
-		(property "Reference" "#PWR0534"
-			(at 256.54 121.92 0)
+		(uuid "a5088a33-b54b-5afd-8438-7200b253738d")
+		(property "Reference" "#PWR0540"
+			(at 332.74 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13925,8 +14161,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 256.54 125.349 0)
+		(property "Value" "+3V3"
+			(at 332.74 88.138 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13936,7 +14172,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 256.54 121.92 0)
+			(at 332.74 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13947,7 +14183,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 256.54 121.92 0)
+			(at 332.74 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13958,7 +14194,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 256.54 121.92 0)
+			(at 332.74 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13968,12 +14204,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e989f0df-aad3-544e-89bd-96faaa77ad49")
+			(uuid "17a0d681-5c03-5123-84f9-5dccc4eb4100")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0534")
+					(reference "#PWR0540")
 					(unit 1)
 				)
 			)
@@ -14191,6 +14427,234 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:GND")
+		(at 264.16 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "abbbb919-a5ff-5bed-a32b-29cd87170070")
+		(property "Reference" "#PWR0532"
+			(at 264.16 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 264.16 110.109 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 264.16 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fcb33d1a-171c-5a3d-b886-f01eabcaa72b")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0532")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 157.48 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ace02612-43ec-5ddc-9167-5ae207e8e807")
+		(property "Reference" "#PWR0509"
+			(at 157.48 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.48 115.189 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e144c17d-d602-5321-a144-1bf605a70a05")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0509")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 218.44 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b0d825f3-8692-574a-a1e2-6eb8992a9142")
+		(property "Reference" "#PWR0523"
+			(at 218.44 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 218.44 110.109 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 218.44 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "46635690-d6ce-5c6a-8de9-f5df879c49a1")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0523")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:C")
 		(at 210.82 63.5 0)
 		(unit 1)
@@ -14304,6 +14768,82 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:GND")
+		(at 203.2 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b50f5e6e-314e-59de-bae1-4708064fd407")
+		(property "Reference" "#PWR0526"
+			(at 203.2 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 203.2 178.689 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c60fae31-8940-5f69-984f-9b224d05b7bf")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0526")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:C")
 		(at 63.5 27.94 90)
 		(unit 1)
@@ -14409,82 +14949,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "C60")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:USB_VBUS")
-		(at 208.28 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b6fb8cf2-342e-534f-ab16-305480f8af0a")
-		(property "Reference" "#PWR0522"
-			(at 208.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB_VBUS"
-			(at 208.28 95.758 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7314e75d-cadc-583f-9259-06a0c8142c01")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0522")
 					(unit 1)
 				)
 			)
@@ -14820,7 +15284,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 264.16 139.7 0)
+		(at 25.4 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14828,9 +15292,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bea42cd2-d4fd-5bac-a4cc-1da48836aa9e")
-		(property "Reference" "#PWR0538"
-			(at 264.16 139.7 0)
+		(uuid "bd7f1ef3-f4c0-5c5b-806b-24e19caf6896")
+		(property "Reference" "#PWR0511"
+			(at 25.4 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14841,7 +15305,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 264.16 143.129 0)
+			(at 25.4 168.529 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14851,7 +15315,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 264.16 139.7 0)
+			(at 25.4 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14862,7 +15326,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 139.7 0)
+			(at 25.4 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14873,7 +15337,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 139.7 0)
+			(at 25.4 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14883,12 +15347,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7513945f-2d7b-5542-8e67-e07526c0d071")
+			(uuid "9b756d83-9869-535c-8a07-28b2f5c07695")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0538")
+					(reference "#PWR0511")
 					(unit 1)
 				)
 			)
@@ -15008,6 +15472,158 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:GND")
+		(at 342.9 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c0c8dbf9-23a1-5b91-855f-2820c0b04925")
+		(property "Reference" "#PWR0541"
+			(at 342.9 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 342.9 107.569 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 342.9 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 342.9 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 342.9 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3bc75ea-6083-5187-b240-39b3ca8dcdc6")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0541")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 266.7 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c32280b3-5f62-55eb-911e-e8726000c3fb")
+		(property "Reference" "#PWR0535"
+			(at 266.7 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 266.7 125.349 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 266.7 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 266.7 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "373a9b53-6f02-51e9-a721-332ccce8f870")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0535")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:C")
 		(at 63.5 48.26 90)
 		(unit 1)
@@ -15119,6 +15735,82 @@
 		)
 	)
 	(symbol
+		(lib_id "polarsocket:GND")
+		(at 281.94 154.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c48e745c-09f7-525b-949a-be3b1882b657")
+		(property "Reference" "#PWR0539"
+			(at 281.94 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 281.94 158.369 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "04cb59d1-5fff-564e-b3e2-28396ee7f5a6")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0539")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "polarsocket:R")
 		(at 264.16 137.16 0)
 		(unit 1)
@@ -15221,8 +15913,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 177.8 195.58 0)
+		(lib_id "polarsocket:PWR_FLAG")
+		(at 210.82 33.02 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15230,9 +15922,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c81ed2b7-b8f3-5ed3-b68e-2cbe9ff251ff")
-		(property "Reference" "#PWR0528"
-			(at 177.8 195.58 0)
+		(uuid "caf8f635-bf3a-5c08-88c1-7ec5e33f8da4")
+		(property "Reference" "#FLG0501"
+			(at 210.82 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15242,8 +15934,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 177.8 199.009 0)
+		(property "Value" "PWR_FLAG"
+			(at 210.82 36.322 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15253,7 +15945,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 177.8 195.58 0)
+			(at 210.82 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15264,7 +15956,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 195.58 0)
+			(at 210.82 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15275,7 +15967,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 177.8 195.58 0)
+			(at 210.82 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15285,240 +15977,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e2df1da9-3601-5135-95d9-37ebe33e9f57")
+			(uuid "4227cd7c-5f13-52b4-b262-0a717b5310a8")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0528")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 157.48 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "caaa6462-8e06-503c-880d-4bae4b2d4d98")
-		(property "Reference" "#PWR0505"
-			(at 157.48 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 157.48 38.989 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 157.48 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 157.48 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 157.48 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "92ab7285-b577-5a6e-8c8c-61bf6b7b2df0")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0505")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3_SSD")
-		(at 119.38 27.94 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cb9877bc-6d70-5bb4-a7b6-500e17c32ff3")
-		(property "Reference" "#PWR0501"
-			(at 119.38 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3_SSD"
-			(at 119.38 24.638 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 119.38 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 27.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "915f759f-2a55-5c20-aab9-25e55edd15a3")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0501")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 203.2 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cbd5c8d4-1f55-5933-a0f4-801b1aef5fa9")
-		(property "Reference" "#PWR0518"
-			(at 203.2 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 203.2 59.309 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 203.2 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 203.2 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 203.2 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "04986c9d-f2e3-5be4-85a0-078b5d12c796")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0518")
+					(reference "#FLG0501")
 					(unit 1)
 				)
 			)
@@ -15625,8 +16089,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 147.32 35.56 0)
+		(lib_id "polarsocket:+3V3")
+		(at 393.7 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15634,9 +16098,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d0f73834-dd44-5017-bc92-5bd2a3d64c65")
-		(property "Reference" "#PWR0504"
-			(at 147.32 35.56 0)
+		(uuid "cdd7420e-23bc-5dae-baaa-e6faad3ee25e")
+		(property "Reference" "#PWR0544"
+			(at 393.7 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15646,8 +16110,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 147.32 38.989 0)
+		(property "Value" "+3V3"
+			(at 393.7 113.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15657,7 +16121,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 147.32 35.56 0)
+			(at 393.7 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15668,7 +16132,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 35.56 0)
+			(at 393.7 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15679,7 +16143,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 147.32 35.56 0)
+			(at 393.7 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15689,12 +16153,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c454abb-2694-57d3-ae61-87ae264bd47e")
+			(uuid "061e49a1-c574-5508-a0ff-aa13a671fb13")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0504")
+					(reference "#PWR0544")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 203.2 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cfe6eb99-c8b2-546d-8f90-17e21eabada6")
+		(property "Reference" "#PWR0529"
+			(at 203.2 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 203.2 199.009 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "54da05c0-dd35-591d-b05c-bd627c6854f2")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0529")
 					(unit 1)
 				)
 			)
@@ -15814,82 +16354,6 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:USB_VBUS")
-		(at 256.54 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d32eecb8-bc0e-5c0e-9890-d18a803edc98")
-		(property "Reference" "#PWR0531"
-			(at 256.54 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB_VBUS"
-			(at 256.54 95.758 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 256.54 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 256.54 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 256.54 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aa192e5d-c7bd-5ae3-886d-1c62c7a98bd9")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0531")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "polarsocket:R")
 		(at 124.46 162.56 0)
 		(unit 1)
@@ -15986,6 +16450,82 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "R39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 127 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc132b78-e608-5864-a33a-1945486ca0df")
+		(property "Reference" "#PWR0502"
+			(at 127 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 127 38.989 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 127 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df2ed7f9-fcec-5c40-b206-0d6aa11a3ca2")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0502")
 					(unit 1)
 				)
 			)
@@ -16106,7 +16646,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 383.54 124.46 0)
+		(at 132.08 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16114,9 +16654,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e411e9d9-3706-5bdf-842b-bfac88388ba3")
-		(property "Reference" "#PWR0543"
-			(at 383.54 124.46 0)
+		(uuid "e4cd696f-9d52-57b5-8142-4c01a927eb50")
+		(property "Reference" "#PWR0510"
+			(at 132.08 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16127,7 +16667,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 383.54 127.889 0)
+			(at 132.08 140.589 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16137,7 +16677,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 383.54 124.46 0)
+			(at 132.08 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16148,7 +16688,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 383.54 124.46 0)
+			(at 132.08 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16159,7 +16699,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 383.54 124.46 0)
+			(at 132.08 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16169,12 +16709,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "92695596-1154-5578-8391-6196effa7713")
+			(uuid "1bc94d56-6d5b-5f85-af02-feb352095ce8")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0543")
+					(reference "#PWR0510")
 					(unit 1)
 				)
 			)
@@ -16396,8 +16936,8 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 281.94 154.94 0)
+		(lib_id "polarsocket:USB_VBUS")
+		(at 256.54 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16405,9 +16945,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f048d785-1f09-5a22-91b5-3cc03610bcfd")
-		(property "Reference" "#PWR0539"
-			(at 281.94 154.94 0)
+		(uuid "e891aed9-268b-5603-af56-3b8611b80040")
+		(property "Reference" "#PWR0531"
+			(at 256.54 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16417,8 +16957,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 281.94 158.369 0)
+		(property "Value" "USB_VBUS"
+			(at 256.54 95.758 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16428,7 +16968,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 281.94 154.94 0)
+			(at 256.54 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16439,7 +16979,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 281.94 154.94 0)
+			(at 256.54 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16450,7 +16990,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 281.94 154.94 0)
+			(at 256.54 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16460,12 +17000,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b1b0ee4-1a99-586a-a738-eed05e50f0bd")
+			(uuid "b9ed7086-2ce3-50ff-b978-e5a599016c28")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0539")
+					(reference "#PWR0531")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "polarsocket:GND")
+		(at 271.78 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f27bfab4-54f5-57f2-8cb1-7080ee3511ee")
+		(property "Reference" "#PWR0521"
+			(at 271.78 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 64.389 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8f50a7a1-14da-55ae-b5c5-0b7f4fd32d49")
+		)
+		(instances
+			(project "polarsocket"
+				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
+					(reference "#PWR0521")
 					(unit 1)
 				)
 			)
@@ -16504,7 +17120,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "polarsocket:TDFN-10-1EP_3x3mm_P0.5mm_EP1.5x2mm"
 			(at 243.84 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -16595,158 +17211,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "U11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:+3V3")
-		(at 124.46 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f4a796ba-fa62-5196-b96f-810d62e7b17b")
-		(property "Reference" "#PWR0514"
-			(at 124.46 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 124.46 156.718 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 124.46 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 124.46 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3d0f0b46-a4eb-5f5b-bf0b-1b3f9f8b5f4e")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0514")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 157.48 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f4b42490-39b8-5dd8-8319-6a4ece18311c")
-		(property "Reference" "#PWR0509"
-			(at 157.48 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 157.48 115.189 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 157.48 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 157.48 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 157.48 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a0d1f082-7306-55f3-80ef-fa8e3aedee63")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0509")
 					(unit 1)
 				)
 			)
@@ -16968,82 +17432,6 @@
 		)
 	)
 	(symbol
-		(lib_id "polarsocket:GND")
-		(at 137.16 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f68284fd-e71f-5097-9a1c-ebebb95a0b6d")
-		(property "Reference" "#PWR0503"
-			(at 137.16 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 137.16 38.989 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 137.16 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 137.16 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "63c7f4aa-debd-54bb-8712-11ffa6506fab")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0503")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "polarsocket:R")
 		(at 289.56 45.72 90)
 		(unit 1)
@@ -17145,7 +17533,7 @@
 	)
 	(symbol
 		(lib_id "polarsocket:GND")
-		(at 228.6 195.58 0)
+		(at 218.44 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17153,9 +17541,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fb54baa8-dfb4-586f-9f59-31e7f68e6b0b")
-		(property "Reference" "#PWR0530"
-			(at 228.6 195.58 0)
+		(uuid "fe22eb29-36cc-5e45-912b-beed02b24111")
+		(property "Reference" "#PWR0516"
+			(at 218.44 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17166,7 +17554,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 228.6 199.009 0)
+			(at 218.44 41.529 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17176,7 +17564,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 228.6 195.58 0)
+			(at 218.44 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17187,7 +17575,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 195.58 0)
+			(at 218.44 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17198,7 +17586,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 228.6 195.58 0)
+			(at 218.44 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17208,88 +17596,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e152957-fda3-505e-b784-3edd5e1ce0e7")
+			(uuid "becc3a16-9fc7-5d33-a195-fc2edb7b6499")
 		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0530")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 200.66 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fcba3165-c466-5b6a-9c78-fb2d4b058647")
-		(property "Reference" "#PWR0524"
-			(at 200.66 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 200.66 155.829 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9f083060-8def-5851-96d5-cb80f40d097d")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0524")
+					(reference "#PWR0516")
 					(unit 1)
 				)
 			)
@@ -17392,158 +17704,6 @@
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
 					(reference "R45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 274.32 106.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffc42351-4668-5a29-b76a-459ccd997edf")
-		(property "Reference" "#PWR0533"
-			(at 274.32 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 274.32 110.109 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 274.32 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 274.32 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "456de792-21cf-5157-a637-8208decb3112")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0533")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "polarsocket:GND")
-		(at 218.44 38.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffe8df7e-ff66-55cb-87e0-3eabfa0a4553")
-		(property "Reference" "#PWR0516"
-			(at 218.44 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 218.44 41.529 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 218.44 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 218.44 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 218.44 38.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9ff471f8-adfd-5732-aff3-7428f692f3c9")
-		)
-		(instances
-			(project "polarsocket"
-				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a/4dd97d27-2fa8-5ad6-becd-c16c78b31c41"
-					(reference "#PWR0516")
 					(unit 1)
 				)
 			)
