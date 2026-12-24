@@ -17,3 +17,6 @@ production/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Private archive
+/archive/
