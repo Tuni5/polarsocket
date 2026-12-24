@@ -11928,7 +11928,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 96.52) (xy 199.39 96.52)
+			(xy 198.12 96.52) (xy 213.36 96.52)
 		)
 		(stroke
 			(width 0)
@@ -17158,16 +17158,6 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 96.52) (xy 213.36 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da2b6e6d-7775-5736-968b-cb4d7663c6db")
-	)
-	(wire
-		(pts
 			(xy 274.32 132.08) (xy 279.4 132.08)
 		)
 		(stroke
@@ -19420,7 +19410,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R11H472KA01"
+		(property "MPN" "GRM155R72A472KA01D"
 			(at 149.86 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -19442,7 +19432,7 @@
 				)
 			)
 		)
-		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10)"
+		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10); part number changed from GRM155R11H472KA01 for stock, LCSC C415704"
 			(at 149.86 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -20628,7 +20618,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R11H472KA01"
+		(property "MPN" "GRM155R72A472KA01D"
 			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -20650,7 +20640,7 @@
 				)
 			)
 		)
-		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10)"
+		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10); part number changed from GRM155R11H472KA01 for stock, LCSC C415704"
 			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -22440,7 +22430,7 @@
 				)
 			)
 		)
-		(property "MPN" "T520B337M2R5ATE070"
+		(property "MPN" "2R5TPE330MAZB"
 			(at 132.08 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -22462,7 +22452,7 @@
 				)
 			)
 		)
-		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10)"
+		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10); part number changed from T520B337M2R5ATE070 for stock, LCSC C178370"
 			(at 132.08 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -24141,7 +24131,7 @@
 				)
 			)
 		)
-		(property "MPN" "T520B337M2R5ATE070"
+		(property "MPN" "2R5TPE330MAZB"
 			(at 121.92 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -24163,7 +24153,7 @@
 				)
 			)
 		)
-		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10)"
+		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10); part number changed from T520B337M2R5ATE070 for stock, LCSC C178370"
 			(at 121.92 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -34310,7 +34300,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R70J105KA12J"
+		(property "MPN" "GRM155R70J105KA12D"
 			(at 182.88 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -34332,7 +34322,7 @@
 				)
 			)
 		)
-		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10)"
+		(property "Source" "BDG DS60001681H table 1-4 (p. 7-8), types table 1-8 (p. 10); part number changed from GRM155R70J105KA12J for stock, LCSC C88945"
 			(at 182.88 218.44 0)
 			(hide yes)
 			(show_name no)

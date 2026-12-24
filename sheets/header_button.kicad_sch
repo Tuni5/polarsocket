@@ -3218,7 +3218,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 276.86 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3261,7 +3261,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 274.32 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3272,7 +3272,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 16 D5"
+		(property "Source" "BVF sheet 16 D5; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 274.32 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3363,7 +3363,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (pin header 2x20, 2.54 mm)"
+		(property "MPN" "B-2100S40P-B110"
 			(at 127 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -3374,7 +3374,7 @@
 				)
 			)
 		)
-		(property "Source" "Pinout: raspberrypi.com/documentation, GPIO and the 40-pin header"
+		(property "Source" "Pinout: raspberrypi.com/documentation, GPIO and the 40-pin header; LCSC C124383"
 			(at 127 25.4 0)
 			(hide yes)
 			(show_name no)

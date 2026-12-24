@@ -3,6 +3,7 @@
 *.kicad_sch-bak
 *.kicad_pcb-bak
 *-backups/
+.history/
 _autosave-*
 ~*.lck
 *.lck

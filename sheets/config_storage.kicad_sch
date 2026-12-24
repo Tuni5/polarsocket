@@ -13646,7 +13646,7 @@
 				)
 			)
 		)
-		(property "MPN" "DM3AT-SF-PEJM5(40)"
+		(property "MPN" "DM3AT-SF-PEJM5"
 			(at 264.16 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -13657,7 +13657,7 @@
 				)
 			)
 		)
-		(property "Source" "Hirose DM3 catalog: pins 1-8, switch closes with card inserted; KiCad Micro_SD_Card_Det_Hirose_DM3AT"
+		(property "Source" "Hirose DM3 catalog: pins 1-8, switch closes with card inserted; KiCad Micro_SD_Card_Det_Hirose_DM3AT; part number changed from DM3AT-SF-PEJM5(40) for stock, LCSC C114218"
 			(at 264.16 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -14223,7 +14223,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 27.94 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14266,7 +14266,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 25.4 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -14277,7 +14277,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 25.4 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -16520,7 +16520,7 @@
 				)
 			)
 		)
-		(property "MPN" "103308-1"
+		(property "MPN" "BH254V-10P"
 			(at 40.64 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -16531,7 +16531,7 @@
 				)
 			)
 		)
-		(property "Source" "Microchip FlashPro: 2x5 connector, 2.54 mm (TE/AMP 103308-1); pins per DS Programming UG, FlashPro Header Signals; same as BVF J3"
+		(property "Source" "Microchip FlashPro: 2x5 connector, 2.54 mm (TE/AMP 103308-1); pins per DS Programming UG, FlashPro Header Signals; same as BVF J3; part number changed from 103308-1 for stock, LCSC C492442"
 			(at 40.64 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -18670,7 +18670,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 119.38 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18713,7 +18713,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 116.84 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -18724,7 +18724,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 116.84 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19139,7 +19139,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 180.34 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19182,7 +19182,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 177.8 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19193,7 +19193,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 177.8 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19469,7 +19469,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 210.82 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19512,7 +19512,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 208.28 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19523,7 +19523,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 208.28 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19571,7 +19571,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 58.42 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19614,7 +19614,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 55.88 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19625,7 +19625,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 55.88 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -19990,7 +19990,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 149.86 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20033,7 +20033,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 147.32 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -20044,7 +20044,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 147.32 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -20559,7 +20559,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 88.9 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20602,7 +20602,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 86.36 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -20613,7 +20613,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 7 D10-D14"
+		(property "Source" "BVF sheet 7 D10-D14; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 86.36 203.2 0)
 			(hide yes)
 			(show_name no)

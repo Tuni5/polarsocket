@@ -16961,7 +16961,7 @@
 				)
 			)
 		)
-		(property "MPN" "DSC1123CL5-125.0000T"
+		(property "MPN" "SiT9120AI-2B1-33E125.000000"
 			(at 238.76 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -16972,7 +16972,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 9 U7 (pins 1 EN, 2 NC, 3 GND, 4 OUT+, 5 OUT-, 6 VDD)"
+		(property "Source" "BVF sheet 9 U7 (pins 1 EN, 2 NC, 3 GND, 4 OUT+, 5 OUT-, 6 VDD); part number changed from DSC1123CL5-125.0000T for stock, LCSC C793272"
 			(at 238.76 147.32 0)
 			(hide yes)
 			(show_name no)

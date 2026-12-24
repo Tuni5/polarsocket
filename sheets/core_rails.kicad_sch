@@ -2077,7 +2077,7 @@
 		)
 		(uuid "18015fa1-7bd5-5982-901a-420c7429489a")
 	)
-	(text "Sources and deviations\n- 1V8 and 1V1 as on my a7-ddr3-dut board (TPS62823). Only the upper feedback resistor differs.\n- 1V0: TPS56C215 directly from 12 V. From 5 V it would load the 5 V converter up to its limit.\n- Sequence differs from the BVF (1V0 before 3V3/1V8 there): VDDI3 before/with VDD, VDD18, VDD25; VDDI5 before/with VDD (DS60001681H p. 5-6, notes 3/4).\n- The 1V0 rail carries 2x 330 µF at the FPGA (Board Design Guidelines, table 1-8). Together that is more than the 500 µF of table 7-2 (TPS56C215 p. 23).\n  The 330 µF have 70 mohm ESR and hardly count for the loop; measure the loop response on the first prototype.\n- FCCM instead of DCM: constant 800 kHz also at light load.\n- The feedback taps before the 0 ohm link: it costs less than 2 mV at 7.6 A."
+	(text "Sources and deviations\n- 1V8 and 1V1 as on my a7-ddr3-dut board (TPS62823). Only the upper feedback resistor differs.\n- 1V0: TPS56C215 directly from 12 V. From 5 V it would load the 5 V converter up to its limit.\n- Sequence differs from the BVF (1V0 before 3V3/1V8 there): VDDI3 before/with VDD, VDD18, VDD25; VDDI5 before/with VDD (DS60001681H p. 5-6, notes 3/4).\n- The 1V0 rail carries 2x 330 µF at the FPGA (Board Design Guidelines, table 1-8). Together that is more than the 500 µF of table 7-2 (TPS56C215 p. 23).\n  The 330 µF have 35 mohm ESR; measure the loop response on the first prototype.\n- FCCM instead of DCM: constant 800 kHz also at light load.\n- The feedback taps before the 0 ohm link: it costs less than 2 mV at 7.6 A."
 		(exclude_from_sim no)
 		(at 15.24 180.34 0)
 		(effects
@@ -2393,6 +2393,31 @@
 	(no_connect
 		(at 284.48 109.22)
 		(uuid "eb69cb3e-eae2-5b1a-891c-751fa684d666")
+	)
+	(text "ATTENTION: check change"
+		(exclude_from_sim no)
+		(at 130 97 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+				(bold yes)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "243b20f4-125e-4702-bfdc-18d4a79f6229")
+	)
+	(text "R216, R218: new part number\nL14, L15: new inductor\nC153, C154 (330 µF): 35 mohm ESR instead of 70"
+		(exclude_from_sim no)
+		(at 130 101.6 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "a8b3bcc5-ad08-4ba0-aaca-e0a775b55648")
 	)
 	(wire
 		(pts
@@ -2906,7 +2931,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 116.84) (xy 50.8 116.84)
+			(xy 45.72 116.84) (xy 76.2 116.84)
 		)
 		(stroke
 			(width 0)
@@ -3343,16 +3368,6 @@
 			(type default)
 		)
 		(uuid "becb65e4-509b-513f-a293-4e25453a3841")
-	)
-	(wire
-		(pts
-			(xy 50.8 116.84) (xy 76.2 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bef8ce0d-aec0-5b9c-b487-76a7316ea8d6")
 	)
 	(wire
 		(pts
@@ -4361,7 +4376,7 @@
 				)
 			)
 		)
-		(property "Footprint" "antmicro:L_Vishay-IHLP-1212AE"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FTC303015D"
 			(at 314.96 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -4393,7 +4408,7 @@
 				)
 			)
 		)
-		(property "MPN" "IHLP1212AZEVR47M01"
+		(property "MPN" "FTC303015DR47MBCA"
 			(at 314.96 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -4404,7 +4419,7 @@
 				)
 			)
 		)
-		(property "Source" "TPS62823 p. 10: 470 nH, as on a7-ddr3-dut"
+		(property "Source" "Changjiang FTC303015DR47MBCA: 0.47 µH, 3.0 x 3.0 x 1.5 mm, max. 11 mOhm, max. 8 A at 0.47 µH; TPS62823 p. 10: 470 nH; LCSC C48888322"
 			(at 314.96 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -5588,7 +5603,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07160KL"
+		(property "MPN" "0402WGF1603TCE"
 			(at 86.36 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5599,7 +5614,7 @@
 				)
 			)
 		)
-		(property "Source" "TPS56C215 p. 17 table 6-3: FCCM, 800 kHz, ILIM-1 (9.8 A min.)"
+		(property "Source" "TPS56C215 p. 17 table 6-3: FCCM, 800 kHz, ILIM-1 (9.8 A min.); part number changed from RC0402FR-07160KL for stock, LCSC C25757"
 			(at 86.36 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -9801,7 +9816,7 @@
 				)
 			)
 		)
-		(property "Footprint" "antmicro:L_Vishay-IHLP-1212AE"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FTC303015D"
 			(at 314.96 101.6 90)
 			(hide yes)
 			(show_name no)
@@ -9833,7 +9848,7 @@
 				)
 			)
 		)
-		(property "MPN" "IHLP1212AZEVR47M01"
+		(property "MPN" "FTC303015DR47MBCA"
 			(at 314.96 101.6 90)
 			(hide yes)
 			(show_name no)
@@ -9844,7 +9859,7 @@
 				)
 			)
 		)
-		(property "Source" "TPS62823 p. 10: 470 nH, as on a7-ddr3-dut"
+		(property "Source" "Changjiang FTC303015DR47MBCA: 0.47 µH, 3.0 x 3.0 x 1.5 mm, max. 11 mOhm, max. 8 A at 0.47 µH; TPS62823 p. 10: 470 nH; LCSC C48888322"
 			(at 314.96 101.6 90)
 			(hide yes)
 			(show_name no)
@@ -10011,7 +10026,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-076K81L"
+		(property "MPN" "0402WGF6811TCE"
 			(at 182.88 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10022,7 +10037,7 @@
 				)
 			)
 		)
-		(property "Source" "TPS56C215 p. 22 equation 6"
+		(property "Source" "TPS56C215 p. 22 equation 6; part number changed from RC0402FR-076K81L for stock, LCSC C27175"
 			(at 182.88 48.26 0)
 			(hide yes)
 			(show_name no)

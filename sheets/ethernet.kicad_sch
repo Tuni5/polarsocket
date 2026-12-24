@@ -2805,12 +2805,6 @@
 		(uuid "148a942f-674f-50ca-a191-86a9f2da0927")
 	)
 	(junction
-		(at 162.56 149.86)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "305add77-c957-5882-9a6d-35b561af5281")
-	)
-	(junction
 		(at 269.24 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3064,7 +3058,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 38.1) (xy 116.84 38.1)
+			(xy 101.6 38.1) (xy 129.54 38.1)
 		)
 		(stroke
 			(width 0)
@@ -3214,16 +3208,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 116.84) (xy 347.98 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "129e2c19-c322-565a-96d2-0451df12a44b")
-	)
-	(wire
-		(pts
 			(xy 73.66 152.4) (xy 73.66 154.94)
 		)
 		(stroke
@@ -3334,7 +3318,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 30.48) (xy 116.84 30.48)
+			(xy 101.6 30.48) (xy 129.54 30.48)
 		)
 		(stroke
 			(width 0)
@@ -3514,16 +3498,6 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 45.72) (xy 228.6 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34fca3a0-f893-55a6-ba5a-06847d2e9183")
-	)
-	(wire
-		(pts
 			(xy 71.12 30.48) (xy 96.52 30.48)
 		)
 		(stroke
@@ -3664,7 +3638,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 116.84) (xy 325.12 116.84)
+			(xy 320.04 116.84) (xy 347.98 116.84)
 		)
 		(stroke
 			(width 0)
@@ -4314,16 +4288,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 30.48) (xy 129.54 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a74147e9-936d-5702-9208-5d2f3befe268")
-	)
-	(wire
-		(pts
 			(xy 172.72 66.04) (xy 177.8 66.04)
 		)
 		(stroke
@@ -4501,16 +4465,6 @@
 			(type default)
 		)
 		(uuid "bac636e5-3431-5d19-b881-90e560879024")
-	)
-	(wire
-		(pts
-			(xy 116.84 38.1) (xy 129.54 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbb17af6-86b2-54fb-840e-08ac6113502b")
 	)
 	(wire
 		(pts
@@ -4844,7 +4798,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 45.72) (xy 213.36 45.72)
+			(xy 210.82 45.72) (xy 228.6 45.72)
 		)
 		(stroke
 			(width 0)
@@ -9381,7 +9335,7 @@
 				)
 			)
 		)
-		(property "MPN" "5ZAA25000182TFA0Q3"
+		(property "MPN" "TXM25M0004252KBCEO00T"
 			(at 162.56 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -9392,7 +9346,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 9 X1 (pin 1 = XI, 3 = XO), CL 18 pF; RTL8211FS datasheet p. 78: ESR 50 Ω max, +-50 ppm"
+		(property "Source" "BVF sheet 9 X1 (pin 1 = XI, 3 = XO), CL 18 pF; RTL8211FS datasheet p. 78: ESR 50 Ω max, +-50 ppm; part number changed from 5ZAA25000182TFA0Q3 for stock, LCSC C284165"
 			(at 162.56 147.32 0)
 			(hide yes)
 			(show_name no)

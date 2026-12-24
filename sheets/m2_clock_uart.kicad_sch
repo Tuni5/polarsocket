@@ -4570,7 +4570,7 @@
 		)
 		(uuid "b8e2361b-0e78-582d-90e4-24af10b29365")
 	)
-	(text "Sources and deviations\n- Coupling capacitors only in PET (FPGA transmits), as BVF sheet 12. For PER they sit on the SSD.\n- M.2 connector Attend 123A-40M00 (Key M, 4.0 mm) instead of TE 1-2199230-6: that one was out of stock.\n- SMBus, DEVSLP and LED stay open: not needed for PCIe testing.\n- The 3.3 V of the slot comes only from +3V3_SSD (switchable), not from 3V3 as on the BVF.\n- Clock: Si52112-B3 and crystal as BVF sheet 12 (DIFF2 = FPGA, DIFF1 = slot).\n- USB-UART on board instead of a pin header (BVF J6); the UART0 buffer U21 of the BVF stays.\n- CC1/CC2 with 5.1k each to GND instead of PTN5150A: the board is only a USB device here (TI SLVSFJ9, Rd 5.1k).\n- 100k instead of 10k + diode at the UART input (BVF R255/D17): barely back-feeds the CP2102N without USB.\n- CP2102N powered from USB: datasheet p. 5; RST 1k and VBUS divider 22.1k/47.5k: p. 7-9.\n- PERST# is driven with 3.3 V by the FPGA. R107 (1k) limits the current into the SSD while its rail is lowered: about 1 mA at 2.0 V.\n- CLKREQ# and PEWAKE# follow the SSD rail and may be misread as low at low rail voltages."
+	(text "Sources and deviations\n- Coupling capacitors only in PET (FPGA transmits), as BVF sheet 12. For PER they sit on the SSD.\n- M.2 connector TE 1-2199230-5 (Key M, 4.2 mm): the BVF uses 1-2199230-6, same part with thicker gold (30 instead of 15 µin).\n- SMBus, DEVSLP and LED stay open: not needed for PCIe testing.\n- The 3.3 V of the slot comes only from +3V3_SSD (switchable), not from 3V3 as on the BVF.\n- Clock: Si52112-B3 and crystal as BVF sheet 12 (DIFF2 = FPGA, DIFF1 = slot).\n- USB-UART on board instead of a pin header (BVF J6); the UART0 buffer U21 of the BVF stays.\n- CC1/CC2 with 5.1k each to GND instead of PTN5150A: the board is only a USB device here (TI SLVSFJ9, Rd 5.1k).\n- 100k instead of 10k + diode at the UART input (BVF R255/D17): barely back-feeds the CP2102N without USB.\n- CP2102N powered from USB: datasheet p. 5; RST 1k and VBUS divider 22.1k/47.5k: p. 7-9.\n- PERST# is driven with 3.3 V by the FPGA. R107 (1k) limits the current into the SSD while its rail is lowered: about 1 mA at 2.0 V.\n- CLKREQ# and PEWAKE# follow the SSD rail and may be misread as low at low rail voltages."
 		(exclude_from_sim no)
 		(at 15.24 182.88 0)
 		(effects
@@ -4772,12 +4772,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "95364e02-f47d-5693-bd22-582016828651")
-	)
-	(junction
-		(at 223.52 53.34)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "95c5b815-3d38-5fe0-a88d-80db754ecdc2")
 	)
 	(junction
 		(at 208.28 99.06)
@@ -5191,16 +5185,6 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 63.5) (xy 73.66 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "07db06bb-d765-57fa-bff0-b7e07178157c")
-	)
-	(wire
-		(pts
 			(xy 66.04 48.26) (xy 73.66 48.26)
 		)
 		(stroke
@@ -5261,7 +5245,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 33.02) (xy 66.04 33.02)
+			(xy 53.34 33.02) (xy 73.66 33.02)
 		)
 		(stroke
 			(width 0)
@@ -5341,7 +5325,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 114.3) (xy 45.72 114.3)
+			(xy 40.64 114.3) (xy 63.5 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5468,16 +5452,6 @@
 			(type default)
 		)
 		(uuid "239252a7-7288-5f4b-b97c-b475c72e5fae")
-	)
-	(wire
-		(pts
-			(xy 228.6 99.06) (xy 233.68 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24597e0d-aaa8-5d0b-9cbb-1bd4102ba716")
 	)
 	(wire
 		(pts
@@ -5641,16 +5615,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 114.3) (xy 63.5 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33d9a8ce-afc2-59d5-b2bc-a8dcca003ca1")
-	)
-	(wire
-		(pts
 			(xy 40.64 93.98) (xy 73.66 93.98)
 		)
 		(stroke
@@ -5728,16 +5692,6 @@
 			(type default)
 		)
 		(uuid "376060d4-258b-526e-85b8-223b76579bcb")
-	)
-	(wire
-		(pts
-			(xy 226.06 30.48) (xy 228.6 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37a22aea-e6e6-5f62-8f48-194a2be65342")
 	)
 	(wire
 		(pts
@@ -6081,16 +6035,6 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 124.46) (xy 73.66 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ac2392b-24a0-51fe-91f8-d8c8ce23eaaf")
-	)
-	(wire
-		(pts
 			(xy 109.22 73.66) (xy 111.76 73.66)
 		)
 		(stroke
@@ -6121,17 +6065,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 129.54) (xy 73.66 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5bfe013f-24ff-58dd-9b8a-8b6a4435971d")
-	)
-	(wire
-		(pts
-			(xy 218.44 99.06) (xy 228.6 99.06)
+			(xy 218.44 99.06) (xy 233.68 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6151,7 +6085,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 63.5) (xy 66.04 63.5)
+			(xy 53.34 63.5) (xy 73.66 63.5)
 		)
 		(stroke
 			(width 0)
@@ -6208,16 +6142,6 @@
 			(type default)
 		)
 		(uuid "69fa642f-4718-5187-bd8e-548c69b33e60")
-	)
-	(wire
-		(pts
-			(xy 55.88 119.38) (xy 73.66 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a4c1814-1d1f-50d2-bd9f-c3709c59ce03")
 	)
 	(wire
 		(pts
@@ -6381,7 +6305,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 53.34) (xy 66.04 53.34)
+			(xy 53.34 53.34) (xy 73.66 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6438,16 +6362,6 @@
 			(type default)
 		)
 		(uuid "857781de-1b25-5dd7-ac89-8103563c9e7a")
-	)
-	(wire
-		(pts
-			(xy 66.04 43.18) (xy 73.66 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85b91100-40bb-5d85-8d84-788e275e725f")
 	)
 	(wire
 		(pts
@@ -6521,7 +6435,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 43.18) (xy 66.04 43.18)
+			(xy 53.34 43.18) (xy 73.66 43.18)
 		)
 		(stroke
 			(width 0)
@@ -6851,16 +6765,6 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 53.34) (xy 73.66 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b285fbd5-f7ae-50f8-979d-a937cb2ec0dd")
-	)
-	(wire
-		(pts
 			(xy 25.4 157.48) (xy 25.4 160.02)
 		)
 		(stroke
@@ -6871,7 +6775,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 129.54) (xy 55.88 129.54)
+			(xy 40.64 129.54) (xy 73.66 129.54)
 		)
 		(stroke
 			(width 0)
@@ -7001,7 +6905,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 124.46) (xy 55.88 124.46)
+			(xy 40.64 124.46) (xy 73.66 124.46)
 		)
 		(stroke
 			(width 0)
@@ -7011,7 +6915,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 30.48) (xy 226.06 30.48)
+			(xy 218.44 30.48) (xy 228.6 30.48)
 		)
 		(stroke
 			(width 0)
@@ -7231,7 +7135,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 119.38) (xy 55.88 119.38)
+			(xy 40.64 119.38) (xy 73.66 119.38)
 		)
 		(stroke
 			(width 0)
@@ -7348,16 +7252,6 @@
 			(type default)
 		)
 		(uuid "f213bee7-5254-5c63-a115-98a24cf86ae4")
-	)
-	(wire
-		(pts
-			(xy 66.04 33.02) (xy 73.66 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f2cb46fa-ee05-5804-af2d-999871e5d42f")
 	)
 	(wire
 		(pts
@@ -9722,7 +9616,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 180.34 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9765,7 +9659,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 177.8 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -9776,7 +9670,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 10 D3/D4/D6/D7"
+		(property "Source" "BVF sheet 10 D3/D4/D6/D7; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 177.8 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -10343,7 +10237,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (22.1k 1 %)"
+		(property "MPN" "RC0402FR-0722K1L"
 			(at 254 132.08 90)
 			(hide yes)
 			(show_name no)
@@ -10354,7 +10248,7 @@
 				)
 			)
 		)
-		(property "Source" "CP2102N p. 7-9"
+		(property "Source" "CP2102N p. 7-9; LCSC C163478"
 			(at 254 132.08 90)
 			(hide yes)
 			(show_name no)
@@ -10895,7 +10789,7 @@
 				)
 			)
 		)
-		(property "MPN" "5YAA25000121TF50Q3"
+		(property "MPN" "X322525MOB4SI"
 			(at 220.98 53.34 90)
 			(hide yes)
 			(show_name no)
@@ -10906,7 +10800,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 12 X3, CL 12 pF"
+		(property "Source" "BVF sheet 12 X3, CL 12 pF; part number changed from 5YAA25000121TF50Q3 for stock, LCSC C9006"
 			(at 220.98 53.34 90)
 			(hide yes)
 			(show_name no)
@@ -11888,7 +11782,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Mounting_Wuerth:Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243"
+		(property "Footprint" "Mounting_Wuerth:Mounting_Wuerth_WA-SMSI-M2.5_H2.5mm_9774025151"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11920,7 +11814,7 @@
 				)
 			)
 		)
-		(property "MPN" "9774025243R"
+		(property "MPN" "9774025151R"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11931,7 +11825,7 @@
 				)
 			)
 		)
-		(property "Source" "Wuerth WA-SMSI M2, 2.5 mm: module underside sits 1.35 + 1.10 = 2.45 mm above the board (Attend 123A-40M00 sheet 1)"
+		(property "Source" "Wuerth WA-SMSI M2.5, 2.5 mm: module underside sits 2.48 mm above the board (TE C-2199230 sheet 1); M2.5 instead of M2 for stock; LCSC C7496631"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -12123,7 +12017,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 231.14 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12166,7 +12060,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 228.6 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -12177,7 +12071,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 10 D3/D4/D6/D7"
+		(property "Source" "BVF sheet 10 D3/D4/D6/D7; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 228.6 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -12689,7 +12583,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Attend 123A-40M00"
+		(property "Value" "TE 1-2199230-5"
 			(at 76.2 21.844 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12700,7 +12594,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "polarsocket:M.2_KeyM_Attend_123A-40M00"
+		(property "Footprint" "polarsocket:M.2_KeyM_TE_1-2199230-5"
 			(at 76.2 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -12732,7 +12626,7 @@
 				)
 			)
 		)
-		(property "MPN" "123A-40M00"
+		(property "MPN" "1-2199230-5"
 			(at 76.2 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -12743,7 +12637,7 @@
 				)
 			)
 		)
-		(property "Source" "KiCad symbol Bus_M.2_Socket_M and congatec AN43 (Socket 3 Key M), both identical"
+		(property "Source" "KiCad symbol Bus_M.2_Socket_M and congatec AN43 (Socket 3 Key M), both identical; TE drawing C-2199230; LCSC C590854"
 			(at 76.2 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -13644,7 +13538,7 @@
 				)
 			)
 		)
-		(property "MPN" "1651-L3273-BTBQYA"
+		(property "MPN" "SX2M32.768KM20F30TNN"
 			(at 127 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13655,7 +13549,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 12 OSC1 (Pins 1 EN, 2 GND, 3 CLK, 4 VDD)"
+		(property "Source" "BVF sheet 12 OSC1 (Pins 1 EN, 2 GND, 3 CLK, 4 VDD); part number changed from 1651-L3273-BTBQYA for stock, LCSC C2901603"
 			(at 127 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -15202,7 +15096,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 205.74 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15245,7 +15139,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 203.2 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -15256,7 +15150,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 10 D3/D4/D6/D7"
+		(property "Source" "BVF sheet 10 D3/D4/D6/D7; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 203.2 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -15875,7 +15769,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (47.5k 1 %)"
+		(property "MPN" "RC0402FR-0747K5L"
 			(at 264.16 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -15886,7 +15780,7 @@
 				)
 			)
 		)
-		(property "Source" "CP2102N p. 7-9"
+		(property "Source" "CP2102N p. 7-9; LCSC C137974"
 			(at 264.16 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -16898,7 +16792,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (5.1k 1 %)"
+		(property "MPN" "RC0402FR-075K1L"
 			(at 203.2 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -16909,7 +16803,7 @@
 				)
 			)
 		)
-		(property "Source" "TI SLVSFJ9: Rd = 5.1k on CC1 and CC2"
+		(property "Source" "TI SLVSFJ9: Rd = 5.1k on CC1 and CC2; LCSC C105872"
 			(at 203.2 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -17351,7 +17245,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESDPSA0402V05"
+		(property "Value" "BPESD0402-05ST"
 			(at 231.14 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17394,7 +17288,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESDPSA0402V05"
+		(property "MPN" "BPESD0402-05ST"
 			(at 228.6 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -17405,7 +17299,7 @@
 				)
 			)
 		)
-		(property "Source" "BVF sheet 10 D3/D4/D6/D7"
+		(property "Source" "BVF sheet 10 D3/D4/D6/D7; part number changed from ESDPSA0402V05 for stock, LCSC C316059"
 			(at 228.6 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -17672,7 +17566,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (5.1k 1 %)"
+		(property "MPN" "RC0402FR-075K1L"
 			(at 177.8 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -17683,7 +17577,7 @@
 				)
 			)
 		)
-		(property "Source" "TI SLVSFJ9: Rd = 5.1k on CC1 and CC2"
+		(property "Source" "TI SLVSFJ9: Rd = 5.1k on CC1 and CC2; LCSC C105872"
 			(at 177.8 172.72 0)
 			(hide yes)
 			(show_name no)

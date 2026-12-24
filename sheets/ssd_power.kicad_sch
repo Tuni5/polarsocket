@@ -2448,9 +2448,34 @@
 		(color 0 0 0 0)
 		(uuid "f69c1844-d5f0-5814-9289-eb4eca41e860")
 	)
+	(text "ATTENTION: check change"
+		(exclude_from_sim no)
+		(at 300 17 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+				(bold yes)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "12a9e29b-14f4-436d-97d7-04ab3292652d")
+	)
+	(text "D33, R28, R32: new part number"
+		(exclude_from_sim no)
+		(at 300 21.6 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "9f7c8277-73f1-4337-909f-d7460e02ca05")
+	)
 	(wire
 		(pts
-			(xy 259.08 132.08) (xy 269.24 132.08)
+			(xy 259.08 132.08) (xy 287.02 132.08)
 		)
 		(stroke
 			(width 0)
@@ -2540,16 +2565,6 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 132.08) (xy 287.02 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1bb4915d-8a58-5fea-b7b1-3d7ee1e0bbb1")
-	)
-	(wire
-		(pts
 			(xy 274.32 127) (xy 299.72 127)
 		)
 		(stroke
@@ -2580,7 +2595,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 55.88) (xy 223.52 55.88)
+			(xy 220.98 55.88) (xy 238.76 55.88)
 		)
 		(stroke
 			(width 0)
@@ -3110,23 +3125,13 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 127) (xy 269.24 127)
+			(xy 259.08 127) (xy 274.32 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "95669944-aee0-5623-9120-ffeb68c2cc56")
-	)
-	(wire
-		(pts
-			(xy 124.46 55.88) (xy 203.2 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9888d88c-09c9-5723-9474-0c84cb1d1604")
 	)
 	(wire
 		(pts
@@ -3160,7 +3165,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 55.88) (xy 124.46 55.88)
+			(xy 114.3 55.88) (xy 203.2 55.88)
 		)
 		(stroke
 			(width 0)
@@ -3340,16 +3345,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 55.88) (xy 238.76 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c667e962-c129-5daf-8d40-bd1326090ef2")
-	)
-	(wire
-		(pts
 			(xy 43.18 96.52) (xy 43.18 99.06)
 		)
 		(stroke
@@ -3367,16 +3362,6 @@
 			(type default)
 		)
 		(uuid "cb770971-d4a3-56a5-94ed-f8485a327a70")
-	)
-	(wire
-		(pts
-			(xy 269.24 127) (xy 274.32 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cdbe6dc1-1c2a-5ba9-bba1-4a46f3bc8b97")
 	)
 	(wire
 		(pts
@@ -4975,7 +4960,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB1073V"
+		(property "MPN" "ARG03BTC1073"
 			(at 218.44 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4986,7 +4971,7 @@
 				)
 			)
 		)
-		(property "Source" "Calculation on this sheet; 0.1 %"
+		(property "Source" "Calculation on this sheet; 0.1 %; part number changed from ERA-3AEB1073V for stock, LCSC C1509617"
 			(at 218.44 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -7995,7 +7980,7 @@
 				)
 			)
 		)
-		(property "MPN" "PDS760-13"
+		(property "MPN" "PDS760Q-13"
 			(at 129.54 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -8006,7 +7991,7 @@
 				)
 			)
 		)
-		(property "Source" "TPS54561 p. 34, as on a7-ddr3-dut"
+		(property "Source" "TPS54561 p. 34, as on a7-ddr3-dut; part number changed from PDS760-13 for stock, LCSC C397962"
 			(at 129.54 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -9862,7 +9847,7 @@
 				)
 			)
 		)
-		(property "MPN" "WSL2010R0200FEA"
+		(property "MPN" "LR2010-21R020F2"
 			(at 190.5 38.1 90)
 			(hide yes)
 			(show_name no)
@@ -9873,7 +9858,7 @@
 				)
 			)
 		)
-		(property "Source" "PAC1934 p. 4-5: 100 mV range -> 5 A; 3 A = 60 mV, 0.18 W of 0.5 W"
+		(property "Source" "PAC1934 p. 4-5: 100 mV range -> 5 A; 3 A = 60 mV, 0.18 W of 0.5 W; part number changed from WSL2010R0200FEA for stock, LCSC C154652"
 			(at 190.5 38.1 90)
 			(hide yes)
 			(show_name no)
