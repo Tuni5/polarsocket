@@ -70,6 +70,6 @@ The map can also export the part positions as a KiCad script.
 
 ## Credits
 
-The circuit builds on the [BeagleV-Fire](https://github.com/beagleboard/beaglev-fire) by the BeagleBoard.org Foundation, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was redrawn and modified; the changes are listed on each sheet. The Microchip Icicle Kit served as a second reference. The footprints in `lib/antmicro.pretty` are by [Antmicro](https://github.com/antmicro/hardware-components), Apache License 2.0.
+The circuit builds on the [BeagleV-Fire](https://github.com/beagleboard/beaglev-fire) by the BeagleBoard.org Foundation, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was redrawn and modified; the changes are listed on each sheet. The Microchip Icicle Kit served as a second reference. The power supply comes from my DDR3-DUT, which is itself derived from Antmicro's [Artix DC-SCM](https://openhardware.antmicro.com/boards/artix-dc-scm/). The footprints in `lib/antmicro.pretty` are by [Antmicro](https://github.com/antmicro/hardware-components), Apache License 2.0.
 
 PolarFire is a trademark of Microchip Technology Inc. This is an independent project, not affiliated with or endorsed by Microchip, BeagleBoard.org or Raspberry Pi.
