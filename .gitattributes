@@ -1,0 +1,9 @@
+* text=auto
+*.kicad_* text eol=lf
+sym-lib-table text eol=lf
+fp-lib-table text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+*.pdf binary
+*.png binary

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "polarsocket")(type "KiCad")(uri "${KIPRJMOD}/polarsocket.kicad_sym")(options "")(descr "Polarsocket symbols"))
+)
