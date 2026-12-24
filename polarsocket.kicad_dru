@@ -61,3 +61,10 @@
 (rule "Wuerth 9774025243 solder ring touches its own hole (manufacturer land pattern)"
 	(condition "A.memberOfFootprint('MH1') && B.memberOfFootprint('MH1')")
 	(constraint hole_clearance (min 0mm)))
+
+# Fan-out under the FPGA and the LPDDR4: 0.15 mm instead of the wider class widths, so a track is not as wide as the ball pad.
+# Last matching rule wins, so this one stays below the class rules. Impedance does not matter over 0.5 mm.
+(rule "fan-out under U14 and U15"
+	(layer outer)
+	(condition "(A.intersectsCourtyard('U14') || A.intersectsCourtyard('U15')) && (A.hasNetclass('POWER') || A.hasNetclass('LPDDR4_40R'))")
+	(constraint track_width (min 0.1mm) (opt 0.15mm)))

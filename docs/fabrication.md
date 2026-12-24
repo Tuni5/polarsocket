@@ -6,15 +6,19 @@ Manufacturer: JLCPCB. Limits from the [capabilities page](https://jlcpcb.com/cap
 
 | Via | JLCPCB | a7-ddr3-dut | PolarSoCket |
 |---|---|---|---|
-| Standard | no surcharge from 0.2 mm hole and 0.45 mm diameter | 0.5 / 0.2 mm, 574 pieces | **0.45 / 0.2 mm** |
-| Under the BGA | 0.15 mm holes cost extra | 0.3 / 0.15 mm, 145 pieces | **0.45 / 0.2 mm**, the same via everywhere |
+| Standard | no surcharge from 0.2 mm hole and 0.45 mm diameter | 0.5 / 0.2 mm, 574 pieces | **0.4 / 0.2 mm** |
+| Under the BGA | below 0.45 mm diameter and 0.15 mm holes cost extra | 0.3 / 0.15 mm, 145 pieces | **0.4 / 0.2 mm**, the same via everywhere |
 | Blind, buried | not used | none | none |
 
-Why the small via is not needed here:
+Why 0.4 mm:
 
-- FPGA, 0.8 mm pitch, 0.4 mm pads: a 0.45 mm via in the middle of four pads leaves 0.14 mm to each pad. One 0.12 mm trace fits between two vias with 0.115 mm on each side.
-- LPDDR4, 0.8 x 0.65 mm pitch, 0.27 mm pads: 0.155 mm from via to pad, one trace per column in the 0.8 mm direction.
-- A 0.3 / 0.15 mm via would not add a second trace: JLCPCB wants 0.2 mm from the via hole to copper, and two 0.1 mm traces need 0.55 mm where 0.5 mm is available.
+- The decoupling capacitors sit under the FPGA with the via in the pad. An 0201 pad is 0.46 x 0.4 mm, so a 0.4 mm via stays inside it and a 0.45 mm via sticks out by 0.025 mm on each side.
+- A 0.4 mm via in the centre of every capacitor pad leaves at least 0.11 mm to the FPGA pads.
+- Vias in pads are filled and capped, which JLCPCB includes from 6 layers on.
+- The surcharge against 0.45 mm is about 35 USD for five boards: the smaller via and the 4-wire Kelvin test that comes with it (JLCPCB quote, 10 layers, 92 x 143 mm, 2026-12-24).
+- A 0.3 / 0.15 mm via would not add a second trace between two vias: JLCPCB wants 0.2 mm from the via hole to copper, and two 0.1 mm traces need 0.55 mm where 0.5 mm is available.
+
+Tracks of the power nets and the LPDDR4 single-ended nets start with 0.15 mm on the outer layers inside the FPGA and LPDDR4 outlines (rule in `polarsocket.kicad_dru`).
 
 ## Limits
 
