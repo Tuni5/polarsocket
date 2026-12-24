@@ -3353,7 +3353,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "usb_hs.kicad_sch"
+		(property "Sheetfile" "sheets/usb_hs.kicad_sch"
 			(at 213.36 203.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3538,7 +3538,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "lpddr4.kicad_sch"
+		(property "Sheetfile" "sheets/lpddr4.kicad_sch"
 			(at 30.48 188.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3583,7 +3583,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "ethernet.kicad_sch"
+		(property "Sheetfile" "sheets/ethernet.kicad_sch"
 			(at 320.04 224.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3708,7 +3708,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "fpga_io.kicad_sch"
+		(property "Sheetfile" "sheets/fpga_io.kicad_sch"
 			(at 320.04 178.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4443,7 +4443,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "m2_clock_uart.kicad_sch"
+		(property "Sheetfile" "sheets/m2_clock_uart.kicad_sch"
 			(at 213.36 140.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4728,7 +4728,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "power_input.kicad_sch"
+		(property "Sheetfile" "sheets/power_input.kicad_sch"
 			(at 30.48 86.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4783,7 +4783,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "header_button.kicad_sch"
+		(property "Sheetfile" "sheets/header_button.kicad_sch"
 			(at 121.92 236.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5068,7 +5068,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "core_rails.kicad_sch"
+		(property "Sheetfile" "sheets/core_rails.kicad_sch"
 			(at 121.92 86.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5133,7 +5133,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "config_storage.kicad_sch"
+		(property "Sheetfile" "sheets/config_storage.kicad_sch"
 			(at 30.48 153 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5238,7 +5238,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "fpga_power.kicad_sch"
+		(property "Sheetfile" "sheets/fpga_power.kicad_sch"
 			(at 30.48 224.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5283,7 +5283,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "ssd_power.kicad_sch"
+		(property "Sheetfile" "sheets/ssd_power.kicad_sch"
 			(at 121.92 153 0)
 			(show_name no)
 			(do_not_autoplace no)

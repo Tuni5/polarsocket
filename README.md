@@ -43,8 +43,9 @@ The SSD rail is limited in hardware: the DAC can only lower the voltage, so with
 | Path | Content |
 |---|---|
 | `polarsocket.kicad_pro` | KiCad 10 project, open this one |
-| `*.kicad_sch` | 12 schematic sheets |
-| `polarsocket.kicad_sym` | Project symbol library |
+| `polarsocket.kicad_sch` | Top-level schematic, opens all sub-sheets |
+| `sheets/` | The 11 sub-sheets |
+| `lib/` | Project symbol library |
 | [`docs/polarsocket_rev_A_schematic.pdf`](docs/polarsocket_rev_A_schematic.pdf) | Schematic as PDF |
 | [`tools/`](tools/) | Helpers built for this project, including the interactive placement map |
 
