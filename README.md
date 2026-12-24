@@ -65,7 +65,6 @@ The map can also export the part positions as a KiCad script.
 
 - [ ] PCB routing
 - [ ] Place the power supply and the decoupling capacitors
-- [ ] Update the placement map: it still shows the previous regulators, and the SSD standoff 1.75 mm too far out
 - [ ] Pick the parts still marked `TBD` in the `MPN` field
 - [ ] Confirm that x2 SSDs train on the reversed slot
 - [ ] Measure the regulator loop response on the first prototype

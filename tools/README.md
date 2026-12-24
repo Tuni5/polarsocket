@@ -6,7 +6,9 @@ Small helpers built for this project. They answer layout questions before anythi
 
 `placement_map/placement_map.html`, December 2026
 
-![Placement map showing rev A](placement_map/placement_rev_A.png)
+![Placement map showing the current board](placement_map/placement_current.png)
+
+The map opens with the parts as they sit on the KiCad board, after the part substitutions for sourcing. The core regulator, the 2.5 V and VDDA regulators and the SSD current measurement are not placed yet and therefore not shown. The earlier [rev A placement](placement_map/placement_rev_A.png) is still in the list of arrangements.
 
 **The question:** where do the large parts go, so that the memory bus, the PCIe lanes and the power planes all get short paths?
 
