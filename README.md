@@ -8,7 +8,9 @@ Polar for PolarFire, socket for the SSD, and yes, there will be a sock on the si
 
 > **Status: rev A, work in progress.** The schematic is complete and passes ERC without errors. Placement is planned, routing is next. No board has been built or tested yet.
 
-![Planned placement of the larger parts on the 143 x 92 mm board](docs/placement_rev_A.png)
+[![Planned placement of the larger parts on the 143 x 92 mm board](docs/placement_rev_A.png)](https://tuni5.github.io/polarsocket/)
+
+**[Open the interactive placement map](https://tuni5.github.io/polarsocket/)** and move the parts yourself. It counts trace length, crossings and power paths live and compares them with rev A. Nothing is saved.
 
 ## What it does
 
@@ -44,9 +46,9 @@ The SSD rail is limited in hardware: the DAC can only lower the voltage, so with
 | `*.kicad_sch` | 12 schematic sheets |
 | `polarsocket.kicad_sym` | Project symbol library |
 | [`docs/polarsocket_rev_A_schematic.pdf`](docs/polarsocket_rev_A_schematic.pdf) | Schematic as PDF |
-| [`docs/placement_map.html`](docs/placement_map.html) | Interactive placement map, download and open in a browser |
+| [`docs/placement_map.html`](docs/placement_map.html) | Source of the interactive placement map, a single HTML file |
 
-The placement map is also [available online](https://claude.ai/artifact/NsNVyMsrxL28x8pU5dfid5). You can move parts, see airlines and crossings live, and export the positions as a KiCad script.
+The map can also export the part positions as a KiCad script.
 
 ## Design notes
 
