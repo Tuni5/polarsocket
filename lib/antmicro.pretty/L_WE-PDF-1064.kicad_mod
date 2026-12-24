@@ -7269,7 +7269,7 @@
 		(uuid "2e96f18b-5cd6-460c-8fcf-f0cdd0ec9a97")
 	)
 	(embedded_fonts no)
-	(model ""
+	(model "${KIPRJMOD}/lib/polarsocket.3dshapes/L_WE-PDF-1064.step"
 		(offset
 			(xyz 0 0 0)
 		)
@@ -7277,7 +7277,7 @@
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 90)
+			(xyz 0 0 0)
 		)
 	)
 )

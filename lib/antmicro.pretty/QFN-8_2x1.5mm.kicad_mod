@@ -294,7 +294,7 @@
 		(uuid "1b4ecac4-cf31-4225-aaa6-91fbb285ed1d")
 	)
 	(embedded_fonts no)
-	(model ""
+	(model "${KIPRJMOD}/lib/polarsocket.3dshapes/QFN-8_2x1.5mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

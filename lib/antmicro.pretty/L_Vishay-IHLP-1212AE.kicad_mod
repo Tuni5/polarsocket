@@ -490,15 +490,15 @@
 		(uuid "608a5563-d112-4d9c-b2a0-2c0f057ea701")
 	)
 	(embedded_fonts no)
-	(model ""
+	(model "${KIPRJMOD}/lib/polarsocket.3dshapes/L_Vishay-IHLP-1212AE.step"
 		(offset
-			(xyz 15.653 75.75 0)
+			(xyz 0 0 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 90)
+			(xyz 0 0 0)
 		)
 	)
 )

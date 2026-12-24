@@ -30,4 +30,15 @@
 	(fp_line (start -1.15 -1.15) (end -1.15 -0.95) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
 	(fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.06))))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/polarsocket.3dshapes/X2QFN-12_NXP_SOT1355-1.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
