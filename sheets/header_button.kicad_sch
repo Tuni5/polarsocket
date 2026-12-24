@@ -3229,7 +3229,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 274.32 81.28 0)
 			(hide yes)
 			(show_name no)

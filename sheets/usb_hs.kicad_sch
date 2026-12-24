@@ -4971,7 +4971,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 320.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5898,7 +5898,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 381 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6608,7 +6608,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 350.52 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8046,7 +8046,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 381 33.02 0)
 			(hide yes)
 			(show_name no)
