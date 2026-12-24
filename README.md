@@ -23,7 +23,7 @@ Everything around that is a regular Linux-capable SBC.
 | SoC | Microchip PolarFire SoC MPFS025T-FCVG484E, 64-bit RISC-V cores plus FPGA fabric |
 | Memory | 1 GB LPDDR4, x32 |
 | SSD | M.2 Key M 2280, PCIe Gen2 x4, FPGA is the root port |
-| SSD supply | 3.0 to 3.39 V, 3 A, set by a DAC, switchable, current and voltage monitored |
+| SSD supply | 2.0 to 3.39 V, 3 A, set by a DAC, switchable, current and voltage monitored |
 | Network | Gigabit Ethernet, RTL8211FS over SGMII |
 | USB | USB-C 2.0 High Speed, dual-role; second USB-C as serial console |
 | Storage | microSD (4-bit), 128 Mbit SPI flash |
@@ -32,7 +32,9 @@ Everything around that is a regular Linux-capable SBC.
 | Power | 12 V barrel jack |
 | Board | 143 x 92 mm, 8 layers (JLC08161H-3313), four M3 holes |
 
-The SSD rail is limited in hardware: the DAC can only lower the voltage, so with working parts no software setting can push it above 3.465 V.
+The SSD rail is limited in hardware: the DAC can only lower the voltage, so with working parts no software setting can push it above 3.465 V. The low end is deliberately far below the 3.135 V that M.2 SSDs are specified for, so the voltage at which a drive really gives up can be found.
+
+> **Undervoltage can destroy data on the SSD.** Use test drives only, and set the DAC before enabling the rail.
 
 ## Files
 

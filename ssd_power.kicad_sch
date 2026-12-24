@@ -2037,7 +2037,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "SSD rail 3.0-3.39 V / 3 A"
+	(text "SSD rail 2.0-3.39 V / 3 A"
 		(exclude_from_sim no)
 		(at 15.24 15.24 0)
 		(effects
@@ -2049,7 +2049,7 @@
 		)
 		(uuid "0c80e1a3-1041-54f0-a155-662f3888e64d")
 	)
-	(text "Upper limit in hardware:  V = 0.6 V + 45.3k x (0.6 V / 10.0k + (0.6 V - VDAC) / 365k)\nThe DAC can only lower the voltage: it never outputs less than 0 V, and 0 V already gives the highest value.\n  DAC = 0 V          3.392 V nominal; range 3.336-3.450 V (reference 0.591-0.609 V, resistors 0.1 % / 1 %); up to 3.459 V with temperature drift   < 3.465 V\n  DAC unpowered / open    3.32 V\n  DAC = 0.745 V    3.30 V\n  DAC = 3.3 V       2.98 V;   step 0.1 mV\nNot covered (accepted): a defective regulator or a short in the divider."
+	(text "Upper limit in hardware:  V = 0.6 V + 45.3k x (0.6 V / 10.7k + (0.6 V - VDAC) / 107k)\nThe DAC can only lower the voltage: it never outputs less than 0 V, and 0 V already gives the highest value.\n  DAC = 0 V          3.394 V nominal; range 3.338-3.451 V (reference 0.591-0.609 V, resistors 0.1 %); up to 3.459 V with temperature drift   < 3.465 V\n  DAC unpowered / open    3.14 V\n  DAC = 0.22 V      3.30 V\n  DAC = 3.3 V       2.00 V;   step 0.34 mV\nLower limit 2.0 V: low enough to find the point where an SSD fails. SSDs are only specified down to 3.135 V. 6 W already means 3 A at 2.0 V.\nNot covered (accepted): a defective regulator or a short in the divider."
 		(exclude_from_sim no)
 		(at 15.24 167.64 0)
 		(effects
@@ -2072,7 +2072,7 @@
 		)
 		(uuid "743e4322-f823-5722-ae01-81bff68ec20f")
 	)
-	(text "Sources and deviations\n- BVF and Icicle have no adjustable SSD rail; the basis is the 3.3 V circuit in the TPS56637 datasheet (p. 18, table 4 p. 19).\n- Dedicated converter from 12 V instead of 3V3: this keeps 3 A and SSD peaks off the FPGA rails.\n- FB taps behind the shunt: the 60 mV drop at 3 A is regulated out.\n- Nominally 108 µF on the rail plus the capacitors of the SSD; table 4 lists 20-100 µF: measure the loop response on the first prototype.\n- Channel 2 measures the voltage at the connector (VBUS is sensed at SENSE+, p. 14). Channels 3 and 4 are tied to GND.\n- Four-wire (Kelvin) connection of the shunt to SENSE1+ and SENSE1- in the layout.\n- I2C addresses: MCP4725 0x60, PAC1934 0x10 (ADDRSEL to GND, p. 26 table 5-1).\n- The DAC starts with the value from its EEPROM; no value can be dangerous."
+	(text "Sources and deviations\n- BVF and Icicle have no adjustable SSD rail; the basis is the 3.3 V circuit in the TPS56637 datasheet (p. 18, table 4 p. 19).\n- Dedicated converter from 12 V instead of 3V3: this keeps 3 A and SSD peaks off the FPGA rails.\n- FB taps behind the shunt: the 60 mV drop at 3 A is regulated out.\n- Nominally 108 µF on the rail plus the capacitors of the SSD; table 4 lists 20-100 µF: measure the loop response on the first prototype.\n- Channel 2 measures the voltage at the connector (VBUS is sensed at SENSE+, p. 14). Channels 3 and 4 are tied to GND.\n- Four-wire (Kelvin) connection of the shunt to SENSE1+ and SENSE1- in the layout.\n- I2C addresses: MCP4725 0x60, PAC1934 0x10 (ADDRSEL to GND, p. 26 table 5-1).\n- The DAC starts with the value from its EEPROM. Software must set it before enabling SSD_EN, otherwise the SSD may start with undervoltage.\n- Undervoltage during writes can destroy data on the SSD: use test drives only."
 		(exclude_from_sim no)
 		(at 15.24 208.28 0)
 		(effects
@@ -4130,7 +4130,7 @@
 				)
 			)
 		)
-		(property "Value" "365k"
+		(property "Value" "107k"
 			(at 208.28 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4140,7 +4140,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 208.28 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -4172,7 +4172,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (365k 1 %)"
+		(property "MPN" "ERA-3AEB1073V"
 			(at 208.28 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -4183,7 +4183,7 @@
 				)
 			)
 		)
-		(property "Source" "Calculation on this sheet"
+		(property "Source" "Calculation on this sheet; 0.1 %"
 			(at 208.28 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -4470,7 +4470,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10.0k"
+		(property "Value" "10.7k"
 			(at 195.58 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4513,7 +4513,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB103V"
+		(property "MPN" "ERA-3AEB1072V"
 			(at 193.04 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4524,7 +4524,18 @@
 				)
 			)
 		)
-		(property "Source" "TPS56637 p. 19 table 4: R7; 0.1 %"
+		(property "Source" "Calculation on this sheet; 0.1 %"
+			(at 193.04 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Deviation" "10.7k instead of 10.0k (TPS56637 p. 19 table 4: R7): keeps the upper limit despite the stronger DAC injection"
 			(at 193.04 63.5 0)
 			(hide yes)
 			(show_name no)
