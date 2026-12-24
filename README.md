@@ -10,7 +10,7 @@ Polar for PolarFire, socket for the SSD, and yes, there will be a sock on the si
 
 [![Planned placement of the larger parts on the 143 x 92 mm board](tools/placement_map/placement_rev_A.png)](https://tonyfrank.com/lab/place-the-board/)
 
-**[Open the interactive placement map](https://tonyfrank.com/lab/place-the-board/)** and move the parts yourself. It counts trace length, crossings and power paths live.
+**[Open the interactive placement map](https://tonyfrank.com/lab/place-the-board/)**, the tool I use to plan the layout. It counts trace length, crossings and power paths while parts are moved.
 
 ## What it does
 
