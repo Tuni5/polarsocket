@@ -77,14 +77,9 @@
           "width": 0.0
         },
         {
-          "gap": 0.15,
+          "gap": 0.203,
           "via_gap": 0.25,
-          "width": 0.183
-        },
-        {
-          "gap": 0.15,
-          "via_gap": 0.25,
-          "width": 0.161
+          "width": 0.103
         },
         {
           "gap": 0.15,
@@ -92,14 +87,19 @@
           "width": 0.121
         },
         {
+          "gap": 0.15,
+          "via_gap": 0.25,
+          "width": 0.161
+        },
+        {
           "gap": 0.203,
           "via_gap": 0.25,
           "width": 0.164
         },
         {
-          "gap": 0.203,
+          "gap": 0.15,
           "via_gap": 0.25,
-          "width": 0.103
+          "width": 0.183
         }
       ],
       "drc_exclusions": [],
@@ -241,7 +241,6 @@
       ],
       "track_widths": [
         0.0,
-        0.1,
         0.12,
         0.15,
         0.2,
@@ -259,20 +258,20 @@
           "spacing": 1.0
         },
         "diff_pair_skew_defaults": {
-          "corner_radius_percentage": 80,
+          "corner_radius_percentage": 100,
           "corner_style": 1,
-          "max_amplitude": 1.0,
+          "max_amplitude": 0.5,
           "min_amplitude": 0.2,
           "single_sided": false,
-          "spacing": 0.6
+          "spacing": 0.36
         },
         "single_track_defaults": {
-          "corner_radius_percentage": 80,
+          "corner_radius_percentage": 100,
           "corner_style": 1,
-          "max_amplitude": 1.0,
+          "max_amplitude": 0.5,
           "min_amplitude": 0.2,
           "single_sided": false,
-          "spacing": 0.6
+          "spacing": 0.3
         }
       },
       "via_dimensions": [
@@ -622,8 +621,8 @@
         "pcb_color": "rgb(200, 200, 200)",
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "tuning_profile": "",
-        "track_width": 0.12
+        "track_width": 0.12,
+        "tuning_profile": ""
       },
       {
         "name": "LPDDR4_BYTE0",
