@@ -4479,6 +4479,26 @@
 				(justify right)
 			)
 		)
+		(pin "FAN_PWM#" output
+			(at 320.04 154.94 180)
+			(uuid "3b311c71-ffa4-492f-964c-48f10b503aa3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FAN_TACH" input
+			(at 320.04 157.48 180)
+			(uuid "5062a769-2431-42f8-9b22-76c83af64850")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a"
@@ -5124,6 +5144,26 @@
 				(justify right)
 			)
 		)
+		(pin "FAN_PWM#" input
+			(at 121.92 172.72 180)
+			(uuid "6ca417a7-bab3-4383-967f-34b9e4ce800e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FAN_TACH" output
+			(at 121.92 175.26 180)
+			(uuid "8631cb9d-a077-4676-9d00-dbbb4510133c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "polarsocket"
 				(path "/d215721b-82a6-5b27-bdb2-c65525a6cf6a"
@@ -5451,6 +5491,86 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 320.04 154.94) (xy 317.5 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02dd35e2-84c0-4d5c-8036-b96c1b666a39")
+	)
+	(label "FAN_PWM#"
+		(at 317.5 154.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2865d493-a275-4f35-a318-2f028558448a")
+	)
+	(wire
+		(pts
+			(xy 320.04 157.48) (xy 317.5 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77dd99a7-54af-4ef4-9ae3-86115a1e091d")
+	)
+	(label "FAN_TACH"
+		(at 317.5 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "63e6266e-9787-4e35-a2b1-abb8d759cd3b")
+	)
+	(wire
+		(pts
+			(xy 121.92 172.72) (xy 119.38 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9fd410b-192e-4351-84d1-79312a7a5a25")
+	)
+	(label "FAN_PWM#"
+		(at 119.38 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6cd8014c-2895-48aa-96da-a89f495a0be6")
+	)
+	(wire
+		(pts
+			(xy 121.92 175.26) (xy 119.38 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b486078-e37a-4bce-85bb-2b92dbca8c9b")
+	)
+	(label "FAN_TACH"
+		(at 119.38 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d6366c15-8120-4edf-86d7-00147b94bb7f")
 	)
 	(sheet_instances
 		(path "/"

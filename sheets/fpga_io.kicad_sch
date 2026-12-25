@@ -9727,7 +9727,7 @@
 		)
 		(uuid "c9497097-6194-5d5e-bd4b-7ae8bbe3cedb")
 	)
-	(text "Sources and deviations\n- Transceivers and REFCLK 0A: PPAT; same balls as the Icicle Kit (MPFS250T).\n- PCIe lanes are reversed. Net number = lane at the slot, FPGA lane 0 connects to slot lane 3 and so on.\n  Deviation from the Icicle Kit, because otherwise all pairs cross. x4 and x2 reverse automatically\n  (PCI Express User Guide DS50003188K, p. 36 and 54). P and N are not swapped.\n- M2_PERST# on D19 as on the Icicle; the ball is called GPIO14NB1 there and GPIO2NB1 here.\n- I2C1 and UART0 as BVF sheet 13 (MSSIO26-29).\n- SSD_EN, SSD_PG, SSD_ALERT#, CLKREQ#, PEWAKE# on bank 2 (MSS GPIO):\n  they work without an FPGA design. MSSIO30-34 may be swapped freely for layout.\n- USB (ULPI) on MSSIO14-25: PPAT sheet MSS Configurator Peripherals; same as BVF sheet 13.\n- PHY_MDC/PHY_MDIO on MSSIO35/36 (MAC_0, variant B of the PPAT) as BVF sheet 13.\n  USB_RESET# therefore moves to MSSIO37 (GPIO_1_23) and M2_PEDET to MSSIO12 (bank 4, sheet 9).\n- SGMII0 (Ethernet) on bank 5 as BVF sheet 9, VDDI5 = 3.3 V as there.\n- The 40-pin header uses only ball rows A and B of bank 1 (3.3 V): all 22 traces leave the BGA\n  on the top layer. Ball order left to right = pins 3 to 40. Freely swappable inside the FPGA.\n- Unused I/O stay open: Libero sets them to high impedance with pull-up (PPAT).\n- 125 MHz clock for MSS and SGMII as BVF sheet 9."
+	(text "Sources and deviations\n- Transceivers and REFCLK 0A: PPAT; same balls as the Icicle Kit (MPFS250T).\n- PCIe lanes are reversed. Net number = lane at the slot, FPGA lane 0 connects to slot lane 3 and so on.\n  Deviation from the Icicle Kit, because otherwise all pairs cross. x4 and x2 reverse automatically\n  (PCI Express User Guide DS50003188K, p. 36 and 54). P and N are not swapped.\n- M2_PERST# on D19 as on the Icicle; the ball is called GPIO14NB1 there and GPIO2NB1 here.\n- I2C1 and UART0 as BVF sheet 13 (MSSIO26-29).\n- SSD_EN, SSD_PG, SSD_ALERT#, CLKREQ#, PEWAKE# on bank 2 (MSS GPIO):\n  they work without an FPGA design. MSSIO30-34 may be swapped freely for layout.\n- USB (ULPI) on MSSIO14-25: PPAT sheet MSS Configurator Peripherals; same as BVF sheet 13.\n- PHY_MDC/PHY_MDIO on MSSIO35/36 (MAC_0, variant B of the PPAT) as BVF sheet 13.\n  USB_RESET# therefore moves to MSSIO37 (GPIO_1_23) and M2_PEDET to MSSIO12 (bank 4, sheet 9).\n- SGMII0 (Ethernet) on bank 5 as BVF sheet 9, VDDI5 = 3.3 V as there.\n- The 40-pin header uses only ball rows A and B of bank 1 (3.3 V): all 22 traces leave the BGA\n  on the top layer. Ball order left to right = pins 3 to 40. Freely swappable inside the FPGA.\n- FAN_TACH on C11 and FAN_PWM# on C12 (bank 1, 3.3 V), sheet 12. Freely swappable with other bank 1 balls.\n- Unused I/O stay open: Libero sets them to high impedance with pull-up (PPAT).\n- 125 MHz clock for MSS and SGMII as BVF sheet 9."
 		(exclude_from_sim no)
 		(at 213.36 198.12 0)
 		(effects
@@ -10089,10 +10089,6 @@
 		(uuid "bd83bbfd-9752-5541-a612-7eb534316cf1")
 	)
 	(no_connect
-		(at 50.8 127)
-		(uuid "bf0fa798-5403-5507-bb9e-4ddee1256362")
-	)
-	(no_connect
 		(at 137.16 111.76)
 		(uuid "c07f4f52-6ac2-539f-8fbb-40ad82bc1c01")
 	)
@@ -10199,10 +10195,6 @@
 	(no_connect
 		(at 137.16 243.84)
 		(uuid "eed605ee-e906-527f-b35a-37d1852d8658")
-	)
-	(no_connect
-		(at 50.8 114.3)
-		(uuid "effb986a-46d9-594e-b28c-eaa64d13e9cd")
 	)
 	(no_connect
 		(at 325.12 58.42)
@@ -20444,5 +20436,47 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 45.72 114.3) (xy 50.8 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0eae9626-8c17-4c58-a297-8a95c6954cce")
+	)
+	(hierarchical_label "FAN_TACH"
+		(shape input)
+		(at 45.72 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f108a443-323e-4fb3-ac1d-1900afc51f2e")
+	)
+	(wire
+		(pts
+			(xy 45.72 127) (xy 50.8 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f1f5eb2-f3a7-4f98-a2a1-3ba47b8b1cfa")
+	)
+	(hierarchical_label "FAN_PWM#"
+		(shape output)
+		(at 45.72 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "137012a3-9e17-4c87-b403-04cc401aeeb9")
 	)
 )
