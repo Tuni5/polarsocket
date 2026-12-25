@@ -30,18 +30,18 @@
 (rule "80R inner"
 	(layer inner)
 	(condition "A.hasNetclass('LPDDR4_PAIR_80R')")
-	(constraint track_width (min 0.1mm) (opt 0.1mm) (max 0.1mm))
+	(constraint track_width (min 0.1mm) (opt 0.12mm) (max 0.12mm))
 	(constraint diff_pair_gap (min 0.1mm) (opt 0.203mm)))
 
 (rule "40R outer"
 	(layer outer)
 	(condition "A.hasNetclass('LPDDR4_40R')")
-	(constraint track_width (min 0.1mm) (opt 0.1mm) (max 0.1mm)))
+	(constraint track_width (min 0.1mm) (opt 0.12mm) (max 0.12mm)))
 
 (rule "40R inner"
 	(layer inner)
 	(condition "A.hasNetclass('LPDDR4_40R')")
-	(constraint track_width (min 0.1mm) (opt 0.1mm) (max 0.1mm)))
+	(constraint track_width (min 0.1mm) (opt 0.12mm) (max 0.12mm)))
 
 # JLCPCB capabilities page, read 2026-12-24
 (rule "JLC PTH pad hole to copper, inner layers 0.3 mm"

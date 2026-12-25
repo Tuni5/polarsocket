@@ -590,7 +590,7 @@
         "microvia_drill": 0.1,
         "name": "DIFF_100R",
         "pcb_color": "rgba(60, 190, 110, 0.800)",
-        "priority": 2,
+        "priority": 7,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.121,
         "tuning_profile": "",
@@ -603,34 +603,70 @@
         "clearance": 0.1,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.1,
+        "diff_pair_width": 0.12,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "LPDDR4_40R",
         "pcb_color": "rgba(240, 130, 190, 0.800)",
-        "priority": 4,
+        "priority": 9,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1,
+        "track_width": 0.12,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
         "wire_width": 6
       },
       {
+        "name": "LPDDR4_ADDR",
+        "pcb_color": "rgb(200, 200, 200)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "track_width": 0.12
+      },
+      {
+        "name": "LPDDR4_BYTE0",
+        "pcb_color": "rgb(255, 170, 0)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "LPDDR4_BYTE1",
+        "pcb_color": "rgb(0, 210, 90)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "LPDDR4_BYTE2",
+        "pcb_color": "rgb(60, 150, 255)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "LPDDR4_BYTE3",
+        "pcb_color": "rgb(255, 70, 200)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
         "bus_width": 12,
         "clearance": 0.1,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.1,
+        "diff_pair_width": 0.12,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "LPDDR4_PAIR_80R",
         "pcb_color": "rgba(240, 200, 70, 0.800)",
-        "priority": 3,
+        "priority": 8,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1,
+        "track_width": 0.12,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
@@ -647,7 +683,7 @@
         "microvia_drill": 0.1,
         "name": "PCIE_85R",
         "pcb_color": "rgba(236, 90, 70, 0.800)",
-        "priority": 0,
+        "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.183,
         "tuning_profile": "",
@@ -666,7 +702,7 @@
         "microvia_drill": 0.1,
         "name": "POWER",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
+        "priority": 10,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
         "tuning_profile": "",
@@ -685,7 +721,7 @@
         "microvia_drill": 0.1,
         "name": "USB_90R",
         "pcb_color": "rgba(196, 220, 60, 0.800)",
-        "priority": 1,
+        "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.161,
         "tuning_profile": "",
@@ -831,6 +867,230 @@
       {
         "netclass": "POWER",
         "pattern": "GND"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DMI0"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ0"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ1"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ2"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ3"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ4"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ5"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ6"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQ7"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQS0_N"
+      },
+      {
+        "netclass": "LPDDR4_BYTE0",
+        "pattern": "*/LPDDR4_DQS0_P"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DMI1"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ10"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ11"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ12"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ13"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ14"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ15"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ8"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQ9"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQS1_N"
+      },
+      {
+        "netclass": "LPDDR4_BYTE1",
+        "pattern": "*/LPDDR4_DQS1_P"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DMI2"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ16"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ17"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ18"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ19"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ20"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ21"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ22"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQ23"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQS2_N"
+      },
+      {
+        "netclass": "LPDDR4_BYTE2",
+        "pattern": "*/LPDDR4_DQS2_P"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DMI3"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ24"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ25"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ26"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ27"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ28"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ29"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ30"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQ31"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQS3_N"
+      },
+      {
+        "netclass": "LPDDR4_BYTE3",
+        "pattern": "*/LPDDR4_DQS3_P"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CA0"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CA1"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CA2"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CA3"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CA4"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CA5"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CKE0"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CK_N"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CK_P"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_CS0"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_ODT_CA"
+      },
+      {
+        "netclass": "LPDDR4_ADDR",
+        "pattern": "*/LPDDR4_RESET#"
       }
     ]
   },
