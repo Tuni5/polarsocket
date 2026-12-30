@@ -16,10 +16,6 @@ Polar for PolarFire, SoC in the middle, socket for the SSD, and yes, there will 
 
 *A strobe pair of the LPDDR4, matched to 0.01 mm. The window is [lengthmatch](https://github.com/Tuni5/lengthmatch), my KiCad plugin for trace lengths.*
 
-| One byte lane from the FPGA to the RAM | Three data lines of another byte lane |
-|---|---|
-| ![A byte lane of the LPDDR4 as a table and in color on the board](docs/lengthmatch_byte_lane.png) | ![Three data lines selected in the table and highlighted on the board](docs/lengthmatch_data_lines.png) |
-
 ## What it does
 
 PolarSoCket is a standalone PCIe host. It powers an NVMe SSD from an adjustable rail, measures its current, and is meant to look at the eye of the PCIe lanes with the receive eye monitor built into the FPGA transceivers. No PC required.
