@@ -14,7 +14,7 @@ Polar for PolarFire, SoC in the middle, socket for the SSD, and yes, there will 
 
 ![A strobe pair of the LPDDR4 selected in the table and highlighted on the board](docs/lengthmatch_strobe_pair.png)
 
-Length matching with [lengthmatch](https://github.com/Tuni5/lengthmatch).
+I check the trace lengths with [lengthmatch](https://github.com/Tuni5/lengthmatch).
 
 ## What it does
 
