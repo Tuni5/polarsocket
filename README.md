@@ -6,11 +6,19 @@
 
 Polar for PolarFire, SoC in the middle, socket for the SSD, and yes, there will be a sock on the silkscreen.
 
-> **Status: rev A, work in progress.** The schematic is complete and passes ERC without errors. The board file has the outline, the 10-layer stackup, the design rules and the larger parts in place; routing is next. No board has been built or tested yet.
+> **Status: rev A, work in progress.** The schematic is complete and passes ERC without errors. The board file has the outline, the 10-layer stackup, the design rules and the larger parts in place. The LPDDR4 is routed and length matched, the rest is open. No board has been built or tested yet.
 
 [![Planned placement of the larger parts on the 143 x 92 mm board](tools/placement_map/placement_rev_A.png)](https://tonyfrank.com/lab/place-the-board/)
 
 **[Open the interactive placement map](https://tonyfrank.com/lab/place-the-board/)**, the tool I use to plan the layout. It counts trace length, crossings and power paths while parts are moved.
+
+![A strobe pair of the LPDDR4 selected in the table and highlighted on the board](docs/lengthmatch_strobe_pair.png)
+
+*A strobe pair of the LPDDR4, matched to 0.01 mm. The window is [lengthmatch](https://github.com/Tuni5/lengthmatch), my KiCad plugin for trace lengths.*
+
+| One byte lane from the FPGA to the RAM | Three data lines of another byte lane |
+|---|---|
+| ![A byte lane of the LPDDR4 as a table and in color on the board](docs/lengthmatch_byte_lane.png) | ![Three data lines selected in the table and highlighted on the board](docs/lengthmatch_data_lines.png) |
 
 ## What it does
 
@@ -44,7 +52,7 @@ The SSD rail is limited in hardware: the DAC can only lower the voltage, so with
 |---|---|
 | `polarsocket.kicad_pro` | KiCad 10 project, open this one |
 | `polarsocket.kicad_sch` | Top-level schematic, opens all sub-sheets |
-| `polarsocket.kicad_pcb` | Board: larger parts placed, the rest sorted by sheet next to the outline, nothing routed |
+| `polarsocket.kicad_pcb` | Board: larger parts placed, the rest sorted by sheet next to the outline, LPDDR4 routed |
 | `polarsocket.kicad_dru` | Trace widths per layer and JLCPCB limits for DRC |
 | `sheets/` | The 11 sub-sheets |
 | `lib/` | Project symbols and footprints |
@@ -63,7 +71,8 @@ The map can also export the part positions as a KiCad script.
 
 ## Open points
 
-- [ ] PCB routing
+- [x] Route the LPDDR4
+- [ ] Route the rest of the board
 - [ ] Place the power supply and the decoupling capacitors
 - [ ] Pick the parts still marked `TBD` in the `MPN` field
 - [ ] Confirm that x2 SSDs train on the reversed slot
